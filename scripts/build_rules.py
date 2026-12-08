@@ -1,96 +1,259 @@
 #!/usr/bin/env python3
-import json, re, urllib.request
+"""Build DNS-compatible sing-box rule sets from upstream blocklist definitions.
+
+ABP parsing is delegated to AdGuard's Hostlist Compiler. Source-specific
+exceptions are encoded in the same sing-box logical rule, not as a global
+allow-list, so Hiddify's first-match routing cannot accidentally override
+unrelated blocklists.
+"""
+import json
+import re
+import subprocess
+import tempfile
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "rules"
 OUT.mkdir(exist_ok=True)
-UA = "Hiddify-Adblock-Builder/1.0"
-SOURCES = {
- "nextdns-ads-trackers": [
-  ("https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts","hosts"),
-  ("https://raw.githubusercontent.com/jdlingyu/ad-wars/master/hosts","hosts"),
-  ("https://raw.githubusercontent.com/tiuxo/hosts/master/ads","hosts")],
- "oisd": [("https://big.oisd.nl/","auto")],
- "adguard-mobile-ads": [("https://filters.adtidy.org/windows/filters/11.txt","abp")],
- "adguard-dns-filter": [("https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt","abp")],
- "goodbye-ads": [("https://raw.githubusercontent.com/jerryn70/GoodbyeAds/master/Hosts/GoodbyeAds.txt","hosts")],
- "hagezi-multi-pro-plus-plus": [("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.plus.txt","abp")],
- "easylist-dns-subset": [("https://easylist.to/easylist/easylist.txt","abp")],
- "shadowwhisperer-tracking": [("https://adguardteam.github.io/HostlistsRegistry/assets/filter_69.txt","abp")]
+UA = "Hiddify-Adblock-Builder/2.0"
+
+NEXTDNS_RECOMMENDED = "https://raw.githubusercontent.com/nextdns/blocklists/main/blocklists/nextdns-recommended.json"
+ADGUARD_DNS_DEF = "https://raw.githubusercontent.com/nextdns/blocklists/main/blocklists/adguard-dns-filter.json"
+ADGUARD_MOBILE_DEF = "https://raw.githubusercontent.com/nextdns/blocklists/main/blocklists/adguard-mobile-ads-filter.json"
+IANA_TLDS = "https://data.iana.org/TLD/tlds-alpha-by-domain.txt"
+
+STATIC_SOURCES = {
+    "oisd": [("https://big.oisd.nl/", "adblock")],
+    "goodbye-ads": [("https://raw.githubusercontent.com/jerryn70/GoodbyeAds/master/Hosts/GoodbyeAds.txt", "hosts")],
+    "hagezi-multi-pro-plus-plus": [("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.plus.txt", "adblock")],
+    "easylist-dns-subset": [("https://easylist.to/easylist/easylist.txt", "adblock")],
+    "shadowwhisperer-tracking": [("https://adguardteam.github.io/HostlistsRegistry/assets/filter_69.txt", "adblock")],
 }
-DEFS = [
- "https://raw.githubusercontent.com/nextdns/blocklists/main/blocklists/nextdns-recommended.json",
- "https://raw.githubusercontent.com/nextdns/blocklists/main/blocklists/adguard-dns-filter.json"
-]
-DOMAIN = re.compile(r"^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$",re.I)
-ABP = re.compile(r"^\|\|([a-z0-9.*_-]+\.[a-z]{2,})(?:\^|\$|$)",re.I)
+DOMAIN = re.compile(r"^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$", re.I)
+EXCEPTION_RULE = re.compile(r"^@@\|\|(?P<domain>(?:\*\.)?[a-z0-9.-]+)\^(?:\$.*)?$", re.I)
+BLOCK_RULE = re.compile(r"^\|\|(?P<domain>(?:\*\.)?[a-z0-9.-]+)\^(?:\$.*)?$", re.I)
+
 
 def get(url):
- req=urllib.request.Request(url,headers={"User-Agent":UA})
- with urllib.request.urlopen(req,timeout=50) as r:
-  if r.status != 200: raise RuntimeError(f"HTTP {r.status}: {url}")
-  return r.read(30_000_000).decode("utf-8-sig","replace")
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=60) as response:
+        if response.status != 200:
+            raise RuntimeError(f"HTTP {response.status}: {url}")
+        return response.read(50_000_000).decode("utf-8-sig", "replace")
 
-def valid(d):
- d=d.lower().rstrip(".")
- return len(d)<=253 and bool(DOMAIN.fullmatch(d))
 
-def parse(text,fmt):
- found=set()
- for raw in text.splitlines():
-  s=raw.strip()
-  if not s or s.startswith(("!","#","[","@@")): continue
-  if fmt=="abp":
-   m=ABP.match(s)
-   if m:
-    d=m.group(1).lower().lstrip("*.")
-    if valid(d): found.add(d)
-   continue
-  parts=s.split()
-  if fmt=="hosts" or (fmt=="auto" and len(parts)>1 and parts[0] in ("0.0.0.0","127.0.0.1","::","::1")):
-   if len(parts)>1 and parts[0] in ("0.0.0.0","127.0.0.1","::","::1"):
-    for d in parts[1:]:
-     if valid(d): found.add(d)
-   continue
-  d=s.lower().rstrip(".")
-  if d.startswith("||"): d=d[2:].split("^",1)[0]
-  if d.startswith("*."): d=d[2:]
-  if valid(d): found.add(d)
- return found
+def valid_domain(domain, allow_public_suffix=False):
+    domain = domain.lower().rstrip(".")
+    if len(domain) > 253:
+        return False
+    if allow_public_suffix and re.fullmatch(r"[a-z]{2,63}", domain, re.I):
+        return True
+    return bool(DOMAIN.fullmatch(domain))
 
-def rule(domains):
- return {"version":3,"rules":[{"domain_suffix":sorted(domains)}]}
 
-manifest={"generated_utc":datetime.now(timezone.utc).isoformat(),"sources":{},"counts":{},"notes":[]}
-for name,feeds in SOURCES.items():
- domains=set()
- for url,fmt in feeds:
-  parsed=parse(get(url),fmt)
-  if len(parsed)<10: raise RuntimeError(f"Feed too small or unsupported: {name} ({len(parsed)}): {url}")
-  domains.update(parsed)
-  manifest["sources"].setdefault(name,[]).append({"url":url,"parsed_domains":len(parsed)})
- if len(domains)<10: raise RuntimeError(f"Not enough domains in {name}")
- (OUT/f"{name}.json").write_text(json.dumps(rule(domains),separators=(",",":"))+"\n")
- manifest["counts"][name]=len(domains)
+def normalize_exception(pattern):
+    pattern = pattern.strip().lower()
+    if pattern.startswith("*."):
+        pattern = pattern[2:]
+    if not valid_domain(pattern, allow_public_suffix=True):
+        raise RuntimeError(f"Unsupported official exclusion pattern: {pattern}")
+    return pattern
 
-allow=set()
-for url in DEFS:
- obj=json.loads(get(url))
- for item in obj.get("exclusions",[]):
-  d=item.strip().lower()
-  if d.startswith("*."): d=d[2:]
-  if valid(d): allow.add(d)
-if not allow: raise RuntimeError("Official exception sources returned no valid exclusions")
-(OUT/"allow-exceptions.json").write_text(json.dumps(rule(allow),separators=(",",":"))+"\n")
-manifest["counts"]["allow-exceptions"]=len(allow)
-manifest["exclusion_sources"]=DEFS
-manifest["notes"]=[
- "YouTube and Reddit NextDNS beta features have no verified public feed; no synthetic SRS files are generated.",
- "EasyList is reduced to domain-only DNS-compatible rules; cosmetic rules are omitted.",
- "NextDNS exclusions are preserved, but its sanitizer pipeline is not replicated.",
- "Place allow-exceptions before all blocking rules in Hiddify."
-]
-(OUT/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
-print(json.dumps(manifest["counts"],indent=2))
+
+def matches_exception(domain, exception):
+    return domain == exception or domain.endswith("." + exception)
+
+
+def compile_adblock(text, label):
+    """Use the upstream AdGuard parser/validator; return block, allow, skipped."""
+    with tempfile.TemporaryDirectory(prefix="hiddify-adblock-") as tmp:
+        source = Path(tmp) / "source.txt"
+        output = Path(tmp) / "compiled.txt"
+        source.write_text(text, encoding="utf-8")
+        subprocess.run(
+            ["hostlist-compiler", "-i", str(source), "-t", "adblock", "-o", str(output)],
+            check=True, capture_output=True, text=True, timeout=180,
+        )
+        compiled = output.read_text(encoding="utf-8", errors="replace")
+
+    blocked, allowed = set(), set()
+    skipped = 0
+    for raw in compiled.splitlines():
+        line = raw.strip()
+        if not line or line.startswith(("!", "#")):
+            continue
+        match = EXCEPTION_RULE.fullmatch(line)
+        target = allowed
+        if not match:
+            match = BLOCK_RULE.fullmatch(line)
+            target = blocked
+        if not match:
+            skipped += 1
+            continue
+        domain = match.group("domain").lower()
+        if domain.startswith("*."):
+            domain = domain[2:]
+        if valid_domain(domain, allow_public_suffix=(target is allowed)):
+            target.add(domain)
+        else:
+            skipped += 1
+    if len(blocked) < 10:
+        raise RuntimeError(f"{label}: compiler produced only {len(blocked)} DNS block rules")
+    return blocked, allowed, skipped
+
+
+def compile_sources(sources, name):
+    blocked, allowed, skipped = set(), set(), 0
+    source_records = []
+    for url, fmt in sources:
+        raw = get(url)
+        b, a, s = compile_adblock(raw, name)
+        if len(b) < 10:
+            raise RuntimeError(f"Feed too small or unsupported: {name}: {url}")
+        blocked.update(b)
+        allowed.update(a)
+        skipped += s
+        source_records.append({
+            "url": url,
+            "format": fmt,
+            "parsed_block_domains": len(b),
+            "parsed_allow_rules": len(a),
+            "unsupported_or_non_domain_rules": s,
+        })
+    return blocked, allowed, skipped, source_records
+
+
+def apply_iana_tld_validation(domains, tlds):
+    kept, removed = set(), set()
+    for domain in domains:
+        tld = domain.rsplit(".", 1)[-1].upper()
+        (kept if tld in tlds else removed).add(domain)
+    return kept, removed
+
+
+def build_rule(blocked, exceptions):
+    rule = {"domain_suffix": sorted(blocked)}
+    if exceptions:
+        return {
+            "version": 3,
+            "rules": [{
+                "type": "logical",
+                "mode": "and",
+                "rules": [
+                    rule,
+                    {"domain_suffix": sorted(exceptions), "invert": True},
+                ],
+            }],
+        }
+    return {"version": 3, "rules": [rule]}
+
+
+def main():
+    # Remove old global allow-list artifacts; exceptions are now scoped per set.
+    for stale in ("allow-exceptions.json", "allow-exceptions.srs"):
+        path = OUT / stale
+        if path.exists():
+            path.unlink()
+
+    manifest = {
+        "generated_utc": datetime.now(timezone.utc).isoformat(),
+        "format": "sing-box rule-set source JSON, version 3",
+        "sets": {},
+        "notes": [
+            "Source-specific exceptions are embedded in each matching block rule-set using logical AND plus inverted exception match.",
+            "No global allow-exceptions rule-set is generated: Hiddify uses first-match routing, so a global allow rule could override unrelated lists.",
+            "YouTube and Reddit NextDNS beta ad-blocking are not public DNS feeds and are not fabricated as SRS files.",
+            "ABP conversion uses AdGuard Hostlist Compiler; only validated domain-based rules are emitted as domain_suffix rules.",
+            "Cosmetic, scriptlet, URL-path, regex, IP and other non-domain rules are not representable as domain_suffix rules and are counted as skipped.",
+            "NextDNS definition declares url-shorteners, bin-hostnames, bin-domains and ddns sanitizers. Their exact upstream sanitizer datasets/algorithms are not publicly specified in the definition; this build does not claim full NextDNS parity for those stages.",
+        ],
+        "nextdns_sanitizers": {
+            "iana-tlds": "applied using IANA root-zone TLD list",
+            "url-shorteners": "not replicated; no canonical sanitizer dataset exposed by definition",
+            "bin-hostnames": "not replicated; no canonical sanitizer dataset exposed by definition",
+            "bin-domains": "not replicated; no canonical sanitizer dataset exposed by definition",
+            "ddns": "not replicated; no canonical sanitizer dataset exposed by definition",
+        },
+    }
+
+    nextdns_def = json.loads(get(NEXTDNS_RECOMMENDED))
+    nextdns_sources = [(item["url"], item["format"]) for item in nextdns_def["sources"]]
+    nextdns_exceptions = {normalize_exception(x) for x in nextdns_def.get("exclusions", [])}
+
+    adguard_def = json.loads(get(ADGUARD_DNS_DEF))
+    adguard_source = adguard_def["source"]
+    adguard_exceptions = {normalize_exception(x) for x in adguard_def.get("exclusions", [])}
+
+    mobile_def = json.loads(get(ADGUARD_MOBILE_DEF))
+    mobile_source = mobile_def["source"]
+
+    tld_lines = get(IANA_TLDS).splitlines()
+    iana_tlds = {
+        line.strip().upper() for line in tld_lines
+        if line.strip() and not line.startswith("#")
+    }
+    if len(iana_tlds) < 1000:
+        raise RuntimeError(f"IANA TLD dataset looks incomplete: {len(iana_tlds)} entries")
+
+    sources_by_name = {
+        "nextdns-ads-trackers": nextdns_sources,
+        "adguard-dns-filter": [(adguard_source["url"], adguard_source["format"])],
+        "adguard-mobile-ads": [(mobile_source["url"], mobile_source["format"])],
+        **STATIC_SOURCES,
+    }
+
+    for name, feeds in sources_by_name.items():
+        blocked, embedded_allow, skipped, records = compile_sources(feeds, name)
+        exceptions = set(embedded_allow)
+        if name == "nextdns-ads-trackers":
+            exceptions.update(nextdns_exceptions)
+            blocked, removed_tld = apply_iana_tld_validation(blocked, iana_tlds)
+        else:
+            removed_tld = set()
+        if name == "adguard-dns-filter":
+            exceptions.update(adguard_exceptions)
+
+        before = len(blocked)
+        blocked = {
+            domain for domain in blocked
+            if not any(matches_exception(domain, ex) for ex in exceptions)
+        }
+        if not blocked:
+            raise RuntimeError(f"{name}: all domains removed after exclusions")
+        payload = build_rule(blocked, exceptions)
+        (OUT / f"{name}.json").write_text(
+            json.dumps(payload, separators=(",", ":")) + "\n", encoding="utf-8"
+        )
+        metadata_exclusions = (
+            nextdns_exceptions if name == "nextdns-ads-trackers"
+            else adguard_exceptions if name == "adguard-dns-filter"
+            else set()
+        )
+        manifest["sets"][name] = {
+            "sources": records,
+            "block_domains_before_exclusions": before,
+            "block_domains_after_exact_exclusion": len(blocked),
+            "embedded_allow_rules": len(embedded_allow),
+            "official_metadata_exclusions": len(metadata_exclusions),
+            "iana_tld_removed": len(removed_tld),
+            "unsupported_or_non_domain_rules": skipped,
+            "exceptions_embedded_in_same_rule_set": len(exceptions),
+        }
+
+    (OUT / "manifest.json").write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    print(json.dumps({
+        name: {
+            "blocked": item["block_domains_after_exact_exclusion"],
+            "exceptions": item["exceptions_embedded_in_same_rule_set"],
+            "skipped": item["unsupported_or_non_domain_rules"],
+        }
+        for name, item in manifest["sets"].items()
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()
