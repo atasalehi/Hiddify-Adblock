@@ -38,17 +38,17 @@
         {
           "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
           "format": "abp",
-          "parsed_block_domains": 201202,
+          "parsed_block_domains": 201274,
           "parsed_allow_rules": 11,
-          "unsupported_or_non_domain_rules": 874
+          "unsupported_or_non_domain_rules": 875
         }
       ],
-      "block_domains_before_exclusions": 201202,
-      "block_domains_after_exact_exclusion": 201177,
+      "block_domains_before_exclusions": 201274,
+      "block_domains_after_exact_exclusion": 201249,
       "embedded_allow_rules": 11,
       "official_metadata_exclusions": 25,
       "iana_tld_removed": 0,
-      "unsupported_or_non_domain_rules": 874,
+      "unsupported_or_non_domain_rules": 875,
       "exceptions_embedded_in_same_rule_set": 36
     },
     "adguard-mobile-ads": {
@@ -297,13 +297,13 @@
         {
           "url": "https://big.oisd.nl/",
           "format": "adblock",
-          "parsed_block_domains": 216997,
+          "parsed_block_domains": 217281,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 0
         }
       ],
-      "block_domains_before_exclusions": 216997,
-      "block_domains_after_exact_exclusion": 216997,
+      "block_domains_before_exclusions": 217281,
+      "block_domains_after_exact_exclusion": 217281,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -351,13 +351,13 @@
         {
           "url": "https://easylist.to/easylist/easylist.txt",
           "format": "adblock",
-          "parsed_block_domains": 47878,
+          "parsed_block_domains": 47909,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 67
         }
       ],
-      "block_domains_before_exclusions": 47878,
-      "block_domains_after_exact_exclusion": 47878,
+      "block_domains_before_exclusions": 47909,
+      "block_domains_after_exact_exclusion": 47909,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -432,19 +432,22 @@
     "bin-domains": "not replicated; no canonical sanitizer dataset exposed by definition",
     "ddns": "not replicated; no canonical sanitizer dataset exposed by definition"
   },
-  "combined_output": {
-    "file": "hiddify-adblock.srs",
+  "mobile_output": {
+    "file": "mobile-adblock.srs",
     "source_sets": [
-      "adguard-dns-filter",
       "adguard-mobile-ads",
-      "easylist-dns-subset",
-      "goodbye-ads",
-      "hagezi-multi-pro-plus-plus",
-      "nextdns-ads-trackers",
-      "oisd",
-      "shadowwhisperer-tracking",
       "social-app-trackers",
       "tiktok-tracker",
+      "x-ads-trackers",
+      "youtube-spotify-ads"
+    ],
+    "source_set_count": 5,
+    "exceptions_preserved_per_source": true,
+    "note": "Only the mobile/app-specific rules built for this project are combined here; unrelated general-purpose lists remain separate."
+  },
+  "ublock_output": {
+    "file": "ublock-complete.srs",
+    "source_sets": [
       "ublock-badware",
       "ublock-easylist",
       "ublock-easyprivacy",
@@ -452,12 +455,9 @@
       "ublock-filters-privacy",
       "ublock-peter-lowe",
       "ublock-quick-fixes",
-      "ublock-urlhaus",
-      "x-ads-trackers",
-      "youtube-spotify-ads"
+      "ublock-urlhaus"
     ],
-    "source_set_count": 20,
     "exceptions_preserved_per_source": true,
-    "note": "One importable SRS; each source rule retains its own exception scope. ublock-complete is omitted because its eight component feeds are already included individually."
+    "note": "One combined SRS for the eight DNS-compatible uBlock feeds."
   }
 }
