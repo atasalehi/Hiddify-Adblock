@@ -4,7 +4,7 @@ Generated sing-box binary rule sets (.srs) for Hiddify.
 
 ## Current scope
 
-The build generates source-specific JSON rule sets internally, then combines them into exactly one importable DNS/domain binary rule set: `rules/hiddify-adblock.srs`. Source JSON files and `rules/manifest.json` remain available for audit; legacy per-source `.srs` files are removed during each build. The two NextDNS-only integrations remain documented in `rules/manifest.json`, not fabricated as SRS files:
+The build publishes three kinds of outputs: one combined mobile SRS containing only the mobile/app-specific rules built for this project; one combined uBlock SRS containing the eight DNS-compatible uBlock feeds; and separate SRS files for every other list. Source JSON files and `rules/manifest.json` remain available for audit. The two NextDNS-only integrations remain documented in `rules/manifest.json`, not fabricated as SRS files:
 
 1. NextDNS Ads & Trackers (based on the public NextDNS Recommended definition)
 2. OISD
@@ -21,7 +21,7 @@ The NextDNS YouTube and Reddit ad-blocking features are provider-side traffic-ro
 
 ### Added uBlock Origin default feeds
 
-The build additionally compiles these feeds from the upstream URLs listed in the official `gorhill/uBlock` `platform/mv3/rulesets.json`: uBlock filters – Ads, Privacy, Quick fixes, Badware risks, EasyList, EasyPrivacy, Peter Lowe's Ads and tracking server list, and URLhaus. The `Unbreak` list is intentionally not emitted as a blocking SRS: it is a compatibility/exception list, not a DNS blocklist. The generated `ublock-complete.srs` combines the eight DNS-compatible uBlock feeds. Duplicate domains are removed within identical exception scopes; different feeds’ exceptions remain scoped separately so an exception in one feed cannot accidentally unblock a domain blocked by another feed. uBlock's cosmetic selectors, scriptlets, request URL/path filters, and other browser-only behavior cannot be reproduced by a DNS rule set. The generated SRS files therefore provide a DNS-domain subset, not full uBlock Origin parity.
+The build additionally compiles these feeds from the upstream URLs listed in the official `gorhill/uBlock` `platform/mv3/rulesets.json`: uBlock filters – Ads, Privacy, Quick fixes, Badware risks, EasyList, EasyPrivacy, Peter Lowe's Ads and tracking server list, and URLhaus. The `Unbreak` list is intentionally not emitted as a blocking SRS: it is a compatibility/exception list, not a DNS blocklist. The single generated `ublock-complete.srs` combines the eight DNS-compatible uBlock feeds. Duplicate domains are removed within identical exception scopes; different feeds’ exceptions remain scoped separately so an exception in one feed cannot accidentally unblock a domain blocked by another feed. uBlock's cosmetic selectors, scriptlets, request URL/path filters, and other browser-only behavior cannot be reproduced by a DNS rule set. The generated SRS files therefore provide a DNS-domain subset, not full uBlock Origin parity.
 
 ## Exception handling
 
@@ -48,14 +48,14 @@ GitHub Actions:
 - Uses Node.js 24 and the AdGuard Hostlist Compiler.
 - Runs parser regression tests.
 - Fetches the upstream definitions and feeds.
-- Generates source-specific sing-box JSON rule sets, then creates one combined `rules/hiddify-adblock.json` while preserving each source's exception scope.
-- Compiles and decompiles only `rules/hiddify-adblock.srs` with sing-box 1.14.8; removes legacy per-source SRS files.
-- Fails unless the single combined SRS passes validation; the two NextDNS-native features are explicitly recorded as native-only integrations.
+- Generates source-specific sing-box JSON rule sets, then creates `mobile-adblock.json` from only the five mobile-specific sources and `ublock-complete.json` from the eight uBlock feeds, preserving each source's exception scope.
+- Compiles `mobile-adblock.srs` and `ublock-complete.srs`, plus one independent SRS for each remaining list; validates every SRS with sing-box 1.14.8.
+- Fails unless the expected nine SRS files pass validation; the two NextDNS-native features are explicitly recorded as native-only integrations.
 - Checks out the latest branch head under serialized concurrency and pushes generated changes without rebasing stale binary artifacts.
 
 ## Hiddify usage
 
-Open Actions → Build rule sets → Run workflow. After a successful run, use only the raw URL for `rules/hiddify-adblock.srs` in Hiddify's URLset rule editor. The two NextDNS-native features must be enabled in NextDNS itself and cannot be imported as Hiddify SRS files. The combined YouTube/Spotify/Reddit SRS avoids `googlevideo.com` and Spotify audio-delivery endpoints; it reduces selected third-party ad/tracking requests but cannot reproduce NextDNS's special YouTube or Reddit ad-removal behavior. Set each list's outbound to Block.
+Open Actions → Build rule sets → Run workflow. After a successful run, import `mobile-adblock.srs` for the combined mobile rules, `ublock-complete.srs` for all uBlock DNS-compatible feeds, and the individual SRS files for the other lists. The two NextDNS-native features must be enabled in NextDNS itself and cannot be imported as Hiddify SRS files. The combined YouTube/Spotify/Reddit SRS avoids `googlevideo.com` and Spotify audio-delivery endpoints; it reduces selected third-party ad/tracking requests but cannot reproduce NextDNS's special YouTube or Reddit ad-removal behavior. Set each list's outbound to Block.
 
 Do not add a separate global allow-exceptions SRS. Exceptions are already scoped inside the corresponding rule set.
 
@@ -67,7 +67,7 @@ Enable lists incrementally and inspect Hiddify's query/connection logs for false
 
 - The TikTok tracker source is compiled from HaGeZi's official `native.tiktok.txt` and included in the combined SRS. It targets native tracking/fingerprinting endpoints and is not a guarantee of removing TikTok feed ads. The upstream list also contains ByteDance/CapCut-related endpoints; test the apps you use.
 - The X tracker source includes the two X ad API hostnames documented in AdGuard's mobile filter: `ads-api.x.com` and `ads-api.twitter.com`. AdGuard scopes these rules to Android app identifiers; DNS SRS cannot preserve that app/package scope, so this generated set blocks the hostnames globally. Treat it as experimental and test X login, posting, media and notifications.
-- The combined Hiddify SRS includes both TikTok and X tracker sources.
+- The combined mobile SRS includes both TikTok and X tracker sources.
 - Instagram, Snapchat and Telegram do not currently have a verified, safe, app-exclusive DNS feed in this project. Their core domains and shared APIs are intentionally not blocked. Telegram sponsored messages and social-feed ads cannot be reliably removed by a generic DNS SRS.
 - Mobile games: the existing AdGuard Mobile Ads source is included in the single combined SRS. Creating another copy under a games-only name would duplicate the same feed and DNS cannot retain per-game app scope.
 
@@ -75,4 +75,4 @@ Enable these lists individually, inspect Hiddify query logs, and verify sign-in,
 
 ## YouTube + Spotify + Reddit experimental rule set
 
-The YouTube/Spotify source is included in `rules/hiddify-adblock.srs`. It includes selected third-party ad domains plus Spotify endpoints `ads-fa.spotify.com` and `adeventtracker.spotify.com`. It also includes `events.reddit.com` and `events.redditmedia.com`, which EasyPrivacy identifies as Reddit event/telemetry hosts. Those two Reddit entries are tracker/telemetry filtering only; they are not a verified way to remove promoted posts from the official Reddit app. We deliberately do not block broad Reddit content/API/CDN hosts, `googlevideo.com`, Spotify audio delivery, analytics, crash reporting, or other service-critical endpoints. This is a conservative DNS experiment, not a promise of ad-free playback or feeds; monitor app behavior and Hiddify logs after enabling it.
+The YouTube/Spotify source is included in `rules/mobile-adblock.srs`. It includes selected third-party ad domains plus Spotify endpoints `ads-fa.spotify.com` and `adeventtracker.spotify.com`. It also includes `events.reddit.com` and `events.redditmedia.com`, which EasyPrivacy identifies as Reddit event/telemetry hosts. Those two Reddit entries are tracker/telemetry filtering only; they are not a verified way to remove promoted posts from the official Reddit app. We deliberately do not block broad Reddit content/API/CDN hosts, `googlevideo.com`, Spotify audio delivery, analytics, crash reporting, or other service-critical endpoints. This is a conservative DNS experiment, not a promise of ad-free playback or feeds; monitor app behavior and Hiddify logs after enabling it.
