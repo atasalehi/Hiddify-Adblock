@@ -44,6 +44,11 @@ jobs:
           set -euo pipefail
           for json in rules/*.json; do
             name="$(basename "$json" .json)"
+            # manifest.json is build metadata, not a sing-box rule-set.
+            if [[ "$name" == "manifest" ]]; then
+              echo "Skipping metadata file: $json"
+              continue
+            fi
             sing-box rule-set compile "$json" -o "rules/$name.srs"
             test -s "rules/$name.srs"
           done
