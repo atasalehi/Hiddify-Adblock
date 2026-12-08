@@ -66,14 +66,14 @@ def matches_exception(domain, exception):
     return domain == exception or domain.endswith("." + exception)
 
 
-def compile_adblock(text, label):
+def compile_adblock(text, label, input_type="adblock"):
     """Use the upstream AdGuard parser/validator; return block, allow, skipped."""
     with tempfile.TemporaryDirectory(prefix="hiddify-adblock-") as tmp:
         source = Path(tmp) / "source.txt"
         output = Path(tmp) / "compiled.txt"
         source.write_text(text, encoding="utf-8")
         subprocess.run(
-            ["hostlist-compiler", "-i", str(source), "-t", "adblock", "-o", str(output)],
+            ["hostlist-compiler", "-i", str(source), "-t", input_type, "-o", str(output)],
             check=True, capture_output=True, text=True, timeout=180,
         )
         compiled = output.read_text(encoding="utf-8", errors="replace")
@@ -109,7 +109,7 @@ def compile_sources(sources, name):
     source_records = []
     for url, fmt in sources:
         raw = get(url)
-        b, a, s = compile_adblock(raw, name)
+        b, a, s = compile_adblock(raw, name, input_type=fmt)
         if len(b) < 10:
             raise RuntimeError(f"Feed too small or unsupported: {name}: {url}")
         blocked.update(b)
