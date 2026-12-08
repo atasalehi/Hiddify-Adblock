@@ -56,20 +56,44 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # Publish exactly one SRS: the combined ruleset we built together.
-          # Remove every legacy/per-source SRS under rules before compiling.
-          find rules -type f -name '*.srs' ! -path 'rules/hiddify-adblock.srs' -delete
-          test -s rules/hiddify-adblock.json
-          sing-box rule-set compile rules/hiddify-adblock.json -o rules/hiddify-adblock.srs
-          test -s rules/hiddify-adblock.srs
-          sing-box rule-set decompile rules/hiddify-adblock.srs >/dev/null
 
-          # Hard fail if any additional SRS is produced or left behind.
-          SRS_COUNT="$(find rules -type f -name '*.srs' | wc -l | tr -d ' ')"
-          test "$SRS_COUNT" = "1"
-          test "$(find rules -type f -name '*.srs' -print)" = "rules/hiddify-adblock.srs"
-          echo "SRS output count: $SRS_COUNT"
-          echo "Validated and retained only: rules/hiddify-adblock.srs"
+          # Retire the previous all-in-one artifact and all stale SRS files.
+          find rules -type f -name '*.srs' -delete
+
+          # Compile the five mobile-specific source sets together.
+          test -s rules/mobile-adblock.json
+          sing-box rule-set compile rules/mobile-adblock.json -o rules/mobile-adblock.srs
+
+          # Compile all eight DNS-compatible uBlock feeds through one aggregate.
+          test -s rules/ublock-complete.json
+          sing-box rule-set compile rules/ublock-complete.json -o rules/ublock-complete.srs
+
+          # Every remaining non-mobile, non-uBlock list gets its own SRS.
+          for json in rules/*.json; do
+            base="$(basename "$json" .json)"
+            case "$base" in
+              manifest|mobile-adblock|ublock-complete|hiddify-adblock|              adguard-mobile-ads|social-app-trackers|tiktok-tracker|x-ads-trackers|youtube-spotify-ads|              ublock-*)
+                continue
+                ;;
+            esac
+            test -s "$json"
+            sing-box rule-set compile "$json" -o "rules/$base.srs"
+          done
+
+          # Validate every published SRS by decompiling it.
+          mapfile -t SRS_FILES < <(find rules -maxdepth 1 -type f -name '*.srs' | sort)
+          test "${#SRS_FILES[@]}" = "9"
+          for srs in "${SRS_FILES[@]}"; do
+            test -s "$srs"
+            sing-box rule-set decompile "$srs" >/dev/null
+          done
+
+          test -s rules/mobile-adblock.srs
+          test -s rules/ublock-complete.srs
+          test ! -e rules/hiddify-adblock.srs
+          echo "SRS output count: ${#SRS_FILES[@]}"
+          printf '%s\\n' "${SRS_FILES[@]}"
+          echo "Validated: one mobile aggregate, one uBlock aggregate, and seven independent lists."
       - name: Commit generated rule sets
         shell: bash
         run: |
