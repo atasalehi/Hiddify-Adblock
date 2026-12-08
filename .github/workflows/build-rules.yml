@@ -56,13 +56,20 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # Remove legacy per-source SRS outputs; publish only the combined file.
-          find rules -maxdepth 1 -type f -name '*.srs' ! -name 'hiddify-adblock.srs' -delete
+          # Publish exactly one SRS: the combined ruleset we built together.
+          # Remove every legacy/per-source SRS under rules before compiling.
+          find rules -type f -name '*.srs' ! -path 'rules/hiddify-adblock.srs' -delete
           test -s rules/hiddify-adblock.json
           sing-box rule-set compile rules/hiddify-adblock.json -o rules/hiddify-adblock.srs
           test -s rules/hiddify-adblock.srs
           sing-box rule-set decompile rules/hiddify-adblock.srs >/dev/null
-          echo "Validated the single combined SRS: rules/hiddify-adblock.srs"
+
+          # Hard fail if any additional SRS is produced or left behind.
+          SRS_COUNT="$(find rules -type f -name '*.srs' | wc -l | tr -d ' ')"
+          test "$SRS_COUNT" = "1"
+          test "$(find rules -type f -name '*.srs' -print)" = "rules/hiddify-adblock.srs"
+          echo "SRS output count: $SRS_COUNT"
+          echo "Validated and retained only: rules/hiddify-adblock.srs"
       - name: Commit generated rule sets
         shell: bash
         run: |
