@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - "scripts/**"
+      - "sources/**"
       - ".github/workflows/build-rules.yml"
       - "README.md"
 
@@ -68,8 +69,8 @@ jobs:
             sing-box rule-set decompile "rules/$name.srs" >/dev/null
             ((srs_count+=1))
           done
-          test "$srs_count" -eq 17
-          echo "Validated $srs_count SRS files (8 existing + 8 individual uBlock feeds + 1 combined uBlock set)."
+          test "$srs_count" -eq 18
+          echo "Validated $srs_count SRS files (8 selected lists + 8 individual uBlock feeds + 1 combined uBlock set + 1 YouTube/Spotify experimental set)."
       - name: Commit generated rule sets
         shell: bash
         run: |
