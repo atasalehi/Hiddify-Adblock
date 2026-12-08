@@ -25,7 +25,15 @@ IANA_TLDS = "https://data.iana.org/TLD/tlds-alpha-by-domain.txt"
 
 STATIC_SOURCES = {
     # Conservative app-specific ad endpoints; excludes shared media delivery hosts.
-    "youtube-spotify-ads": [("https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/feature/youtube-spotify-ads-srs/sources/youtube-spotify-ads.txt", "adblock")],
+    "youtube-spotify-ads": [("https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/main/sources/youtube-spotify-ads.txt", "adblock")],
+    # HaGeZi native tracker list; this is tracking protection, not guaranteed ad removal.
+    "tiktok-tracker": [("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.tiktok.txt", "adblock")],
+    # AdGuard mobile filter identifies these X ad API hosts; DNS cannot preserve its Android app scope.
+    "x-ads-trackers": [("https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/feature/mobile-social-app-srs/sources/x-ads-trackers.txt", "adblock")],
+    "social-app-trackers": [
+        ("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.tiktok.txt", "adblock"),
+        ("https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/feature/mobile-social-app-srs/sources/x-ads-trackers.txt", "adblock"),
+    ],
     # uBlock Origin default network-capable feeds (verified against gorhill/uBlock rulesets.json).
     "ublock-filters-ads": [("https://ublockorigin.github.io/uAssets/filters/filters.min.txt", "adblock")],
     "ublock-filters-privacy": [("https://ublockorigin.github.io/uAssets/filters/privacy.min.txt", "adblock")],
@@ -293,6 +301,34 @@ def main():
         "exception_groups": len(ublock_aggregate_groups),
         "exceptions_preserved_per_source": True,
         "note": "Union of the eight uBlock DNS-compatible feeds; duplicate domains are removed within identical exception scopes. Distinct exception scopes remain separate to prevent one feed exclusion from overriding another feed block.",
+    }
+
+    # Publish one importable SRS containing every independently generated
+    # blocking set. Keep each source rule intact so its own exceptions remain
+    # scoped to that source; do not flatten exceptions into a global allow-list.
+    combined_rules = []
+    included_sets = []
+    for json_path in sorted(OUT.glob("*.json")):
+        if json_path.name in {"manifest.json", "ublock-complete.json", "hiddify-adblock.json"}:
+            continue
+        payload = json.loads(json_path.read_text(encoding="utf-8"))
+        rules = payload.get("rules", [])
+        if not rules:
+            raise RuntimeError(f"{json_path.name}: no rules available for combined SRS")
+        combined_rules.extend(rules)
+        included_sets.append(json_path.stem)
+    if not combined_rules:
+        raise RuntimeError("Combined Hiddify rule set contains no rules")
+    (OUT / "hiddify-adblock.json").write_text(
+        json.dumps({"version": 3, "rules": combined_rules}, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+    manifest["combined_output"] = {
+        "file": "hiddify-adblock.srs",
+        "source_sets": included_sets,
+        "source_set_count": len(included_sets),
+        "exceptions_preserved_per_source": True,
+        "note": "One importable SRS; each source rule retains its own exception scope. ublock-complete is omitted because its eight component feeds are already included individually."
     }
 
     (OUT / "manifest.json").write_text(

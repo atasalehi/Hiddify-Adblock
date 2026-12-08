@@ -1,0 +1,5 @@
+! X (formerly Twitter) ad API hosts documented in AdGuard mobile filter.
+! Upstream rules are app-scoped for Android; DNS SRS cannot retain app/package scope.
+! Experimental: blocks these two ad API hostnames globally, so test X login, posting and media.
+||ads-api.x.com^
+||ads-api.twitter.com^

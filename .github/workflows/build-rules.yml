@@ -56,21 +56,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          shopt -s nullglob
-          json_files=(rules/*.json)
-          srs_count=0
-          for json in "${json_files[@]}"; do
-            name="$(basename "$json" .json)"
-            if [[ "$name" == "manifest" ]]; then
-              continue
-            fi
-            sing-box rule-set compile "$json" -o "rules/$name.srs"
-            test -s "rules/$name.srs"
-            sing-box rule-set decompile "rules/$name.srs" >/dev/null
-            ((srs_count+=1))
-          done
-          test "$srs_count" -eq 18
-          echo "Validated $srs_count SRS files (8 selected lists + 8 individual uBlock feeds + 1 combined uBlock set + 1 YouTube/Spotify experimental set)."
+          # Remove legacy per-source SRS outputs; publish only the combined file.
+          find rules -maxdepth 1 -type f -name '*.srs' ! -name 'hiddify-adblock.srs' -delete
+          test -s rules/hiddify-adblock.json
+          sing-box rule-set compile rules/hiddify-adblock.json -o rules/hiddify-adblock.srs
+          test -s rules/hiddify-adblock.srs
+          sing-box rule-set decompile rules/hiddify-adblock.srs >/dev/null
+          echo "Validated the single combined SRS: rules/hiddify-adblock.srs"
       - name: Commit generated rule sets
         shell: bash
         run: |
