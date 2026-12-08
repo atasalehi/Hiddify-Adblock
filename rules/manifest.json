@@ -74,13 +74,13 @@
         {
           "url": "https://big.oisd.nl/",
           "format": "adblock",
-          "parsed_block_domains": 216213,
+          "parsed_block_domains": 216209,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 0
         }
       ],
-      "block_domains_before_exclusions": 216213,
-      "block_domains_after_exact_exclusion": 216213,
+      "block_domains_before_exclusions": 216209,
+      "block_domains_after_exact_exclusion": 216209,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -158,6 +158,24 @@
       "iana_tld_removed": 0,
       "unsupported_or_non_domain_rules": 0,
       "exceptions_embedded_in_same_rule_set": 0
+    }
+  },
+  "special_integrations": {
+    "nextdns-youtube-ad-blocking": {
+      "type": "provider_side_feature",
+      "srs_supported": false,
+      "status": "documented_not_convertible_to_standalone_srs",
+      "delivery": "Enable the native feature in the user's NextDNS profile; it is not a public domain feed.",
+      "conversion_strategy": "Do not synthesize domains or compile a guessed SRS. If this capability is required, use the same NextDNS profile as the active DNS provider and enable its native YouTube feature. This is separate from the eight local Hiddify SRS lists.",
+      "source": "https://www.reddit.com/r/nextdns/comments/1xn0hce/youtube_ad_blocking_beta/"
+    },
+    "nextdns-reddit-ad-blocking": {
+      "type": "provider_side_feature",
+      "srs_supported": false,
+      "status": "documented_not_convertible_to_standalone_srs",
+      "delivery": "Enable the native feature in the user's NextDNS profile; it is not a public domain feed.",
+      "conversion_strategy": "Do not synthesize domains or compile a guessed SRS. If this capability is required, use the same NextDNS profile as the active DNS provider and enable its native Reddit feature. This is separate from the eight local Hiddify SRS lists.",
+      "source": "https://www.reddit.com/r/nextdns/comments/1xpcc3b/reddit_ad_blocking_beta/"
     }
   },
   "notes": [
