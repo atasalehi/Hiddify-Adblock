@@ -31,7 +31,7 @@ STATIC_SOURCES = {
     "easylist-dns-subset": [("https://easylist.to/easylist/easylist.txt", "adblock")],
     "shadowwhisperer-tracking": [("https://adguardteam.github.io/HostlistsRegistry/assets/filter_69.txt", "adblock")],
 }
-DOMAIN = re.compile(r"^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$", re.I)
+DOMAIN = re.compile(r"^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{2,59})$", re.I)
 EXCEPTION_RULE = re.compile(r"^@@\|\|(?P<domain>(?:\*\.)?[a-z0-9.-]+)\^(?:\$.*)?$", re.I)
 BLOCK_RULE = re.compile(r"^\|\|(?P<domain>(?:\*\.)?[a-z0-9.-]+)\^(?:\$.*)?$", re.I)
 
