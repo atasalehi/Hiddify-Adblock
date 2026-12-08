@@ -72,7 +72,7 @@ jobs:
           for json in rules/*.json; do
             base="$(basename "$json" .json)"
             case "$base" in
-              manifest|mobile-adblock|ublock-complete|hiddify-adblock|              adguard-mobile-ads|social-app-trackers|tiktok-tracker|x-ads-trackers|youtube-spotify-ads|              ublock-*)
+              manifest|mobile-adblock|ublock-complete|hiddify-adblock|adguard-mobile-ads|social-app-trackers|tiktok-tracker|x-ads-trackers|youtube-spotify-ads|ublock-*)
                 continue
                 ;;
             esac
