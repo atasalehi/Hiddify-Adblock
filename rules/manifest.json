@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-08T07:52:08.337150+00:00",
+  "generated_utc": "2026-12-08T07:53:05.857395+00:00",
   "sources": {
     "nextdns-ads-trackers": [
       {
@@ -48,7 +48,7 @@
     "easylist-dns-subset": [
       {
         "url": "https://easylist.to/easylist/easylist.txt",
-        "parsed_domains": 50520
+        "parsed_domains": 50517
       }
     ],
     "shadowwhisperer-tracking": [
@@ -65,7 +65,7 @@
     "adguard-dns-filter": 201118,
     "goodbye-ads": 277740,
     "hagezi-multi-pro-plus-plus": 234280,
-    "easylist-dns-subset": 50520,
+    "easylist-dns-subset": 50517,
     "shadowwhisperer-tracking": 132341,
     "allow-exceptions": 57
   },
