@@ -303,33 +303,48 @@ def main():
         "note": "Union of the eight uBlock DNS-compatible feeds; duplicate domains are removed within identical exception scopes. Distinct exception scopes remain separate to prevent one feed exclusion from overriding another feed block.",
     }
 
-    # Publish one importable SRS containing every independently generated
-    # blocking set. Keep each source rule intact so its own exceptions remain
-    # scoped to that source; do not flatten exceptions into a global allow-list.
-    combined_rules = []
-    included_sets = []
-    for json_path in sorted(OUT.glob("*.json")):
-        if json_path.name in {"manifest.json", "ublock-complete.json", "hiddify-adblock.json"}:
-            continue
-        payload = json.loads(json_path.read_text(encoding="utf-8"))
-        rules = payload.get("rules", [])
-        if not rules:
-            raise RuntimeError(f"{json_path.name}: no rules available for combined SRS")
-        combined_rules.extend(rules)
-        included_sets.append(json_path.stem)
-    if not combined_rules:
-        raise RuntimeError("Combined Hiddify rule set contains no rules")
-    (OUT / "hiddify-adblock.json").write_text(
-        json.dumps({"version": 3, "rules": combined_rules}, separators=(",", ":")) + "\n",
+    # The mobile-specific sources are published together as one SRS.
+    # Keep every other source independent; uBlock's eight feeds are published
+    # only through the single ublock-complete aggregate.
+    mobile_names = [
+        "adguard-mobile-ads",
+        "social-app-trackers",
+        "tiktok-tracker",
+        "x-ads-trackers",
+        "youtube-spotify-ads",
+    ]
+    mobile_rules = []
+    for name in mobile_names:
+        payload = json.loads((OUT / f"{name}.json").read_text(encoding="utf-8"))
+        if not payload.get("rules"):
+            raise RuntimeError(f"{name}: no rules available for mobile aggregate")
+        mobile_rules.extend(payload["rules"])
+    if not mobile_rules:
+        raise RuntimeError("Mobile aggregate contains no rules")
+    (OUT / "mobile-adblock.json").write_text(
+        json.dumps({"version": 3, "rules": mobile_rules}, separators=(",", ":")) + "\\n",
         encoding="utf-8",
     )
-    manifest["combined_output"] = {
-        "file": "hiddify-adblock.srs",
-        "source_sets": included_sets,
-        "source_set_count": len(included_sets),
+    manifest["mobile_output"] = {
+        "file": "mobile-adblock.srs",
+        "source_sets": mobile_names,
+        "source_set_count": len(mobile_names),
         "exceptions_preserved_per_source": True,
-        "note": "One importable SRS; each source rule retains its own exception scope. ublock-complete is omitted because its eight component feeds are already included individually."
+        "note": "Only the mobile/app-specific rules built for this project are combined here; unrelated general-purpose lists remain separate."
     }
+
+    manifest["ublock_output"] = {
+        "file": "ublock-complete.srs",
+        "source_sets": sorted(name for name in STATIC_SOURCES if name.startswith("ublock-")),
+        "exceptions_preserved_per_source": True,
+        "note": "One combined SRS for the eight DNS-compatible uBlock feeds."
+    }
+
+    # The former all-in-one output is intentionally retired.
+    legacy_combined = OUT / "hiddify-adblock.json"
+    if legacy_combined.exists():
+        legacy_combined.unlink()
+    manifest.pop("combined_output", None)
 
     (OUT / "manifest.json").write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
