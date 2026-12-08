@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "2mdn.net",
+        "ad.youtube.com",
+        "adeventtracker.spotify.com",
+        "adform.net",
+        "ads-fa.spotify.com",
+        "ads.youtube.com",
+        "adsafeprotected.com",
+        "doubleclick.com",
+        "doubleclick.net",
+        "events.reddit.com",
+        "events.redditmedia.com",
+        "fastclick.net",
+        "fwmrm.net",
+        "googleads.com",
+        "googleadservices.com",
+        "googlesyndication.com",
+        "googletagservices.com",
+        "innovid.com",
+        "moatads.com"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+! Hiddify YouTube + Spotify + Reddit conservative DNS ad/tracker domains
+! Experimental: DNS cannot reliably remove in-stream or in-feed ads served from shared content infrastructure.
+! YouTube: deliberately excludes googlevideo.com; Spotify: excludes audio delivery endpoints.
+! Reddit: only verified event/telemetry hosts are included; this does NOT reproduce NextDNS's native Reddit ad-removal feature.
+||2mdn.net^
+||doubleclick.net^
+||doubleclick.com^
+||googlesyndication.com^
+||googletagservices.com^
+||googleadservices.com^
+||googleads.com^
+||ad.doubleclick.net^
+||ad-emea.doubleclick.net^
+||ad-g.doubleclick.net^
+||ads.doubleclick.net^
+||ad.youtube.com^
+||ads.youtube.com^
+||pagead2.googleadservices.com^
+||partner.googleadservices.com^
+||pubads.g.doubleclick.net^
+||securepubads.g.doubleclick.net^
+||googleads.g.doubleclick.net^
+||moatads.com^
+||innovid.com^
+||fwmrm.net^
+||adform.net^
+||adsafeprotected.com^
+||fastclick.net^
+||ads-fa.spotify.com^
+||adeventtracker.spotify.com^
+! Reddit event/telemetry hosts listed by EasyPrivacy; not a proven promoted-post ad feed.
+||events.reddit.com^
+||events.redditmedia.com^
