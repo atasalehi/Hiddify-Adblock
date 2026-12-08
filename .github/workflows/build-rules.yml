@@ -39,7 +39,7 @@ jobs:
         run: |
           set -euo pipefail
           VERSION="1.14.8"
-          curl -fsSL "https://github.com/SagerNet/sing-box/releases/download/v\${VERSION}/sing-box-\${VERSION}-linux-amd64.tar.gz" -o /tmp/sing-box.tar.gz
+          curl -fsSL "https://github.com/SagerNet/sing-box/releases/download/v${VERSION}/sing-box-${VERSION}-linux-amd64.tar.gz" -o /tmp/sing-box.tar.gz
           mkdir -p /tmp/sing-box
           tar -xzf /tmp/sing-box.tar.gz -C /tmp/sing-box
           BIN="$(find /tmp/sing-box -type f -name sing-box | head -n1)"
@@ -57,7 +57,7 @@ jobs:
           shopt -s nullglob
           json_files=(rules/*.json)
           srs_count=0
-          for json in "\${json_files[@]}"; do
+          for json in "${json_files[@]}"; do
             name="$(basename "$json" .json)"
             if [[ "$name" == "manifest" ]]; then
               continue
@@ -81,7 +81,7 @@ jobs:
             exit 0
           fi
           git commit -m "chore: rebuild validated rule sets"
-          branch="\${GITHUB_REF_NAME}"
+          branch="${GITHUB_REF_NAME}"
           git fetch origin "$branch"
           git rebase "origin/$branch"
           git push origin "HEAD:$branch"
