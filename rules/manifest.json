@@ -72,7 +72,7 @@
     "youtube-spotify-ads": {
       "sources": [
         {
-          "url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/feature/youtube-spotify-ads-srs/sources/youtube-spotify-ads.txt",
+          "url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/main/sources/youtube-spotify-ads.txt",
           "format": "adblock",
           "parsed_block_domains": 19,
           "parsed_allow_rules": 0,
@@ -81,6 +81,67 @@
       ],
       "block_domains_before_exclusions": 19,
       "block_domains_after_exact_exclusion": 19,
+      "embedded_allow_rules": 0,
+      "official_metadata_exclusions": 0,
+      "iana_tld_removed": 0,
+      "unsupported_or_non_domain_rules": 0,
+      "exceptions_embedded_in_same_rule_set": 0
+    },
+    "tiktok-tracker": {
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.tiktok.txt",
+          "format": "adblock",
+          "parsed_block_domains": 547,
+          "parsed_allow_rules": 0,
+          "unsupported_or_non_domain_rules": 0
+        }
+      ],
+      "block_domains_before_exclusions": 547,
+      "block_domains_after_exact_exclusion": 547,
+      "embedded_allow_rules": 0,
+      "official_metadata_exclusions": 0,
+      "iana_tld_removed": 0,
+      "unsupported_or_non_domain_rules": 0,
+      "exceptions_embedded_in_same_rule_set": 0
+    },
+    "x-ads-trackers": {
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/feature/mobile-social-app-srs/sources/x-ads-trackers.txt",
+          "format": "adblock",
+          "parsed_block_domains": 2,
+          "parsed_allow_rules": 0,
+          "unsupported_or_non_domain_rules": 0
+        }
+      ],
+      "block_domains_before_exclusions": 2,
+      "block_domains_after_exact_exclusion": 2,
+      "embedded_allow_rules": 0,
+      "official_metadata_exclusions": 0,
+      "iana_tld_removed": 0,
+      "unsupported_or_non_domain_rules": 0,
+      "exceptions_embedded_in_same_rule_set": 0
+    },
+    "social-app-trackers": {
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.tiktok.txt",
+          "format": "adblock",
+          "parsed_block_domains": 547,
+          "parsed_allow_rules": 0,
+          "unsupported_or_non_domain_rules": 0
+        },
+        {
+          "url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/feature/mobile-social-app-srs/sources/x-ads-trackers.txt",
+          "format": "adblock",
+          "parsed_block_domains": 2,
+          "parsed_allow_rules": 0,
+          "unsupported_or_non_domain_rules": 0
+        }
+      ],
+      "block_domains_before_exclusions": 549,
+      "block_domains_after_exact_exclusion": 549,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
