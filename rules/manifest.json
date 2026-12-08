@@ -351,13 +351,13 @@
         {
           "url": "https://easylist.to/easylist/easylist.txt",
           "format": "adblock",
-          "parsed_block_domains": 47763,
+          "parsed_block_domains": 47768,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 67
         }
       ],
-      "block_domains_before_exclusions": 47763,
-      "block_domains_after_exact_exclusion": 47763,
+      "block_domains_before_exclusions": 47768,
+      "block_domains_after_exact_exclusion": 47768,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -431,5 +431,33 @@
     "bin-hostnames": "not replicated; no canonical sanitizer dataset exposed by definition",
     "bin-domains": "not replicated; no canonical sanitizer dataset exposed by definition",
     "ddns": "not replicated; no canonical sanitizer dataset exposed by definition"
+  },
+  "combined_output": {
+    "file": "hiddify-adblock.srs",
+    "source_sets": [
+      "adguard-dns-filter",
+      "adguard-mobile-ads",
+      "easylist-dns-subset",
+      "goodbye-ads",
+      "hagezi-multi-pro-plus-plus",
+      "nextdns-ads-trackers",
+      "oisd",
+      "shadowwhisperer-tracking",
+      "social-app-trackers",
+      "tiktok-tracker",
+      "ublock-badware",
+      "ublock-easylist",
+      "ublock-easyprivacy",
+      "ublock-filters-ads",
+      "ublock-filters-privacy",
+      "ublock-peter-lowe",
+      "ublock-quick-fixes",
+      "ublock-urlhaus",
+      "x-ads-trackers",
+      "youtube-spotify-ads"
+    ],
+    "source_set_count": 20,
+    "exceptions_preserved_per_source": true,
+    "note": "One importable SRS; each source rule retains its own exception scope. ublock-complete is omitted because its eight component feeds are already included individually."
   }
 }
