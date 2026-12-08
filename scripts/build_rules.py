@@ -11,7 +11,6 @@ import re
 import subprocess
 import tempfile
 import urllib.request
-from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -161,7 +160,6 @@ def main():
             path.unlink()
 
     manifest = {
-        "generated_utc": datetime.now(timezone.utc).isoformat(),
         "format": "sing-box rule-set source JSON, version 3",
         "sets": {},
         "notes": [
