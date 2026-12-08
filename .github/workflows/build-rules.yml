@@ -68,8 +68,8 @@ jobs:
             sing-box rule-set decompile "rules/$name.srs" >/dev/null
             ((srs_count+=1))
           done
-          test "$srs_count" -eq 16
-          echo "Validated $srs_count SRS files (8 existing + 8 uBlock Origin default feeds)."
+          test "$srs_count" -eq 17
+          echo "Validated $srs_count SRS files (8 existing + 8 individual uBlock feeds + 1 combined uBlock set)."
       - name: Commit generated rule sets
         shell: bash
         run: |
