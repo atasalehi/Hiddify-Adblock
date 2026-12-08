@@ -4,7 +4,7 @@ Generated sing-box binary rule sets (.srs) for Hiddify.
 
 ## Current scope
 
-Eight DNS/domain SRS rule sets are generated from the ten selected items. The remaining two are tracked as native NextDNS-only integrations in `rules/manifest.json`, not fabricated SRS files:
+Sixteen DNS/domain SRS rule sets are generated: the existing eight selected items plus eight additional uBlock Origin default network-capable feeds. The two NextDNS-only integrations remain documented in `rules/manifest.json`, not fabricated as SRS files:
 
 1. NextDNS Ads & Trackers (based on the public NextDNS Recommended definition)
 2. OISD
@@ -18,6 +18,10 @@ Eight DNS/domain SRS rule sets are generated from the ten selected items. The re
 10. NextDNS Reddit Ad Blocking — native provider feature; no verified public feed or standalone SRS conversion.
 
 The NextDNS YouTube and Reddit ad-blocking features are provider-side features exposed inside NextDNS profiles, not ordinary public DNS feeds. They are documented as two of the ten selected items in the manifest, but are deliberately not emitted as SRS files. The dedicated method is native integration: use the same NextDNS profile as the active resolver and enable the corresponding feature in NextDNS. This does not reproduce those features inside local Hiddify SRS rules. If Hiddify is using another resolver, the native NextDNS feature will not be active for those DNS requests.
+
+### Added uBlock Origin default feeds
+
+The build additionally compiles these feeds from the upstream URLs listed in the official `gorhill/uBlock` `platform/mv3/rulesets.json`: uBlock filters – Ads, Privacy, Quick fixes, Badware risks, EasyList, EasyPrivacy, Peter Lowe's Ads and tracking server list, and URLhaus. The `Unbreak` list is intentionally not emitted as a blocking SRS: it is a compatibility/exception list, not a DNS blocklist. uBlock's cosmetic selectors, scriptlets, request URL/path filters, and other browser-only behavior cannot be reproduced by a DNS rule set. The generated SRS files therefore provide a DNS-domain subset, not full uBlock Origin parity.
 
 ## Exception handling
 
@@ -44,14 +48,14 @@ GitHub Actions:
 - Uses Node.js 24 and the AdGuard Hostlist Compiler.
 - Runs parser regression tests.
 - Fetches the upstream definitions and feeds.
-- Generates eight sing-box JSON rule sets.
+- Generates sixteen sing-box JSON rule sets (eight existing lists plus eight uBlock Origin default feeds).
 - Compiles and decompiles every SRS with sing-box 1.14.8.
-- Fails unless exactly eight SRS files pass validation; the other two selected items are explicitly recorded as native-only integrations.
+- Fails unless exactly sixteen SRS files pass validation; the two NextDNS-native features are explicitly recorded as native-only integrations.
 - Checks out the latest branch head under serialized concurrency and pushes generated changes without rebasing stale binary artifacts.
 
 ## Hiddify usage
 
-Open Actions → Build rule sets → Run workflow. After a successful run, use the raw URLs for the eight `.srs` files under `rules/` in Hiddify's URLset rule editor. The two NextDNS-native features must be enabled in NextDNS itself and cannot be imported as Hiddify SRS files. Set each list's outbound to Block.
+Open Actions → Build rule sets → Run workflow. After a successful run, use the raw URLs for the sixteen `.srs` files under `rules/` in Hiddify's URLset rule editor. The two NextDNS-native features must be enabled in NextDNS itself and cannot be imported as Hiddify SRS files. Set each list's outbound to Block.
 
 Do not add a separate global allow-exceptions SRS. Exceptions are already scoped inside the corresponding rule set.
 
