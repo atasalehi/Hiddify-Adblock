@@ -1,0 +1,82 @@
+{
+  "generated_utc": "2026-12-08T07:52:08.337150+00:00",
+  "sources": {
+    "nextdns-ads-trackers": [
+      {
+        "url": "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts",
+        "parsed_domains": 80608
+      },
+      {
+        "url": "https://raw.githubusercontent.com/jdlingyu/ad-wars/master/hosts",
+        "parsed_domains": 1645
+      },
+      {
+        "url": "https://raw.githubusercontent.com/tiuxo/hosts/master/ads",
+        "parsed_domains": 1729
+      }
+    ],
+    "oisd": [
+      {
+        "url": "https://big.oisd.nl/",
+        "parsed_domains": 216193
+      }
+    ],
+    "adguard-mobile-ads": [
+      {
+        "url": "https://filters.adtidy.org/windows/filters/11.txt",
+        "parsed_domains": 1025
+      }
+    ],
+    "adguard-dns-filter": [
+      {
+        "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt",
+        "parsed_domains": 201118
+      }
+    ],
+    "goodbye-ads": [
+      {
+        "url": "https://raw.githubusercontent.com/jerryn70/GoodbyeAds/master/Hosts/GoodbyeAds.txt",
+        "parsed_domains": 277740
+      }
+    ],
+    "hagezi-multi-pro-plus-plus": [
+      {
+        "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.plus.txt",
+        "parsed_domains": 234280
+      }
+    ],
+    "easylist-dns-subset": [
+      {
+        "url": "https://easylist.to/easylist/easylist.txt",
+        "parsed_domains": 50520
+      }
+    ],
+    "shadowwhisperer-tracking": [
+      {
+        "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_69.txt",
+        "parsed_domains": 132341
+      }
+    ]
+  },
+  "counts": {
+    "nextdns-ads-trackers": 81846,
+    "oisd": 216193,
+    "adguard-mobile-ads": 1025,
+    "adguard-dns-filter": 201118,
+    "goodbye-ads": 277740,
+    "hagezi-multi-pro-plus-plus": 234280,
+    "easylist-dns-subset": 50520,
+    "shadowwhisperer-tracking": 132341,
+    "allow-exceptions": 57
+  },
+  "notes": [
+    "YouTube and Reddit NextDNS beta features have no verified public feed; no synthetic SRS files are generated.",
+    "EasyList is reduced to domain-only DNS-compatible rules; cosmetic rules are omitted.",
+    "NextDNS exclusions are preserved, but its sanitizer pipeline is not replicated.",
+    "Place allow-exceptions before all blocking rules in Hiddify."
+  ],
+  "exclusion_sources": [
+    "https://raw.githubusercontent.com/nextdns/blocklists/main/blocklists/nextdns-recommended.json",
+    "https://raw.githubusercontent.com/nextdns/blocklists/main/blocklists/adguard-dns-filter.json"
+  ]
+}
