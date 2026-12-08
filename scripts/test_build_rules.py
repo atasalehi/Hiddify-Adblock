@@ -21,6 +21,7 @@ class ExceptionTests(unittest.TestCase):
 
     def test_single_label_is_only_allowed_for_exclusions(self):
         self.assertTrue(valid_domain("example.com"))
+        self.assertTrue(valid_domain("xn--e1afmkfd.xn--p1ai"))
         self.assertFalse(valid_domain("gov"))
         self.assertTrue(valid_domain("gov", allow_public_suffix=True))
 
