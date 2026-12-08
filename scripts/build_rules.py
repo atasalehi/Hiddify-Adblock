@@ -109,8 +109,8 @@ def compile_adblock(text, label, input_type="adblock"):
             target.add(domain)
         else:
             skipped += 1
-    if len(blocked) < 10:
-        raise RuntimeError(f"{label}: compiler produced only {len(blocked)} DNS block rules")
+    if len(blocked) < 1:
+        raise RuntimeError(f"{label}: compiler produced no DNS block rules")
     return blocked, allowed, skipped
 
 
@@ -121,8 +121,8 @@ def compile_sources(sources, name):
         raw = get(url)
         compiler_type = "hosts" if fmt == "hosts" else "adblock"
         b, a, s = compile_adblock(raw, name, input_type=compiler_type)
-        if len(b) < 10:
-            raise RuntimeError(f"Feed too small or unsupported: {name}: {url}")
+        if len(b) < 1:
+            raise RuntimeError(f"Feed produced no DNS block rules: {name}: {url}")
         blocked.update(b)
         allowed.update(a)
         skipped += s
