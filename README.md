@@ -4,7 +4,7 @@ Generated sing-box binary rule sets (.srs) for Hiddify.
 
 ## Current scope
 
-Eight DNS/domain rule sets are generated:
+Eight DNS/domain SRS rule sets are generated from the ten selected items. The remaining two are tracked as native NextDNS-only integrations in `rules/manifest.json`, not fabricated SRS files:
 
 1. NextDNS Ads & Trackers (based on the public NextDNS Recommended definition)
 2. OISD
@@ -14,8 +14,10 @@ Eight DNS/domain rule sets are generated:
 6. HaGeZi Multi PRO++
 7. EasyList DNS subset
 8. ShadowWhisperer Tracking
+9. NextDNS YouTube Ad Blocking — native provider feature; no verified public feed or standalone SRS conversion.
+10. NextDNS Reddit Ad Blocking — native provider feature; no verified public feed or standalone SRS conversion.
 
-YouTube and Reddit NextDNS ad-blocking beta features are **not** ordinary public DNS blocklists. They do not have a verified public source feed that can be compiled into these rule sets. This project deliberately does not create guessed or synthetic YouTube/Reddit SRS files.
+The NextDNS YouTube and Reddit ad-blocking features are provider-side features exposed inside NextDNS profiles, not ordinary public DNS feeds. They are documented as two of the ten selected items in the manifest, but are deliberately not emitted as SRS files. The dedicated method is native integration: use the same NextDNS profile as the active resolver and enable the corresponding feature in NextDNS. This does not reproduce those features inside local Hiddify SRS rules. If Hiddify is using another resolver, the native NextDNS feature will not be active for those DNS requests.
 
 ## Exception handling
 
@@ -44,12 +46,12 @@ GitHub Actions:
 - Fetches the upstream definitions and feeds.
 - Generates eight sing-box JSON rule sets.
 - Compiles and decompiles every SRS with sing-box 1.14.8.
-- Fails unless exactly eight SRS files pass validation.
+- Fails unless exactly eight SRS files pass validation; the other two selected items are explicitly recorded as native-only integrations.
 - Checks out the latest branch head under serialized concurrency and pushes generated changes without rebasing stale binary artifacts.
 
 ## Hiddify usage
 
-Open Actions → Build rule sets → Run workflow. After a successful run, use the raw URLs for the eight .srs files under rules/ in Hiddify's URLset rule editor. Set each list's outbound to Block.
+Open Actions → Build rule sets → Run workflow. After a successful run, use the raw URLs for the eight `.srs` files under `rules/` in Hiddify's URLset rule editor. The two NextDNS-native features must be enabled in NextDNS itself and cannot be imported as Hiddify SRS files. Set each list's outbound to Block.
 
 Do not add a separate global allow-exceptions SRS. Exceptions are already scoped inside the corresponding rule set.
 
