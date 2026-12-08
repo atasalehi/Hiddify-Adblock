@@ -8,6 +8,7 @@ on:
     paths:
       - "scripts/**"
       - ".github/workflows/build-rules.yml"
+      - "README.md"
 
 permissions:
   contents: write
@@ -20,8 +21,17 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Install AdGuard Hostlist Compiler
+        run: |
+          npm install --global @adguard/hostlist-compiler@3.0.0
+          hostlist-compiler --version
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Install sing-box
@@ -29,41 +39,49 @@ jobs:
         run: |
           set -euo pipefail
           VERSION="1.14.8"
-          curl -fsSL "https://github.com/SagerNet/sing-box/releases/download/v${VERSION}/sing-box-${VERSION}-linux-amd64.tar.gz" -o /tmp/sing-box.tar.gz
+          curl -fsSL "https://github.com/SagerNet/sing-box/releases/download/v\${VERSION}/sing-box-\${VERSION}-linux-amd64.tar.gz" -o /tmp/sing-box.tar.gz
           mkdir -p /tmp/sing-box
           tar -xzf /tmp/sing-box.tar.gz -C /tmp/sing-box
           BIN="$(find /tmp/sing-box -type f -name sing-box | head -n1)"
           test -n "$BIN"
           sudo install "$BIN" /usr/local/bin/sing-box
           sing-box version
+      - name: Run parser regression tests
+        run: python -m unittest discover -s scripts -p 'test_*.py' -v
       - name: Fetch feeds and generate JSON
         run: python scripts/build_rules.py
       - name: Compile and validate SRS
         shell: bash
         run: |
           set -euo pipefail
-          for json in rules/*.json; do
+          shopt -s nullglob
+          json_files=(rules/*.json)
+          srs_count=0
+          for json in "\${json_files[@]}"; do
             name="$(basename "$json" .json)"
-            # manifest.json is build metadata, not a sing-box rule-set.
             if [[ "$name" == "manifest" ]]; then
-              echo "Skipping metadata file: $json"
               continue
             fi
             sing-box rule-set compile "$json" -o "rules/$name.srs"
             test -s "rules/$name.srs"
+            sing-box rule-set decompile "rules/$name.srs" >/dev/null
+            ((srs_count+=1))
           done
-          for srs in rules/*.srs; do
-            sing-box rule-set decompile "$srs" >/dev/null
-          done
+          test "$srs_count" -eq 8
+          echo "Validated $srs_count SRS files."
       - name: Commit generated rule sets
+        shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add rules/
+          git add -A rules/
           if git diff --cached --quiet; then
-            echo "No changes."
-          else
-            git commit -m "chore: update generated rule sets"
-            git push
+            echo "No generated changes."
+            exit 0
           fi
+          git commit -m "chore: rebuild validated rule sets"
+          branch="\${GITHUB_REF_NAME}"
+          git fetch origin "$branch"
+          git rebase "origin/$branch"
+          git push origin "HEAD:$branch"
