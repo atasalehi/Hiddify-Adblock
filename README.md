@@ -45,7 +45,7 @@ GitHub Actions:
 - Generates eight sing-box JSON rule sets.
 - Compiles and decompiles every SRS with sing-box 1.14.8.
 - Fails unless exactly eight SRS files pass validation.
-- Serializes builds and rebases before pushing generated changes.
+- Checks out the latest branch head under serialized concurrency and pushes generated changes without rebasing stale binary artifacts.
 
 ## Hiddify usage
 
