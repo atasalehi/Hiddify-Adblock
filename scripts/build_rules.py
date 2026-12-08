@@ -165,7 +165,7 @@ def main():
         "special_integrations": {
             "nextdns-youtube-ad-blocking": {
                 "type": "provider_side_feature",
-                "srs_supported": false,
+                "srs_supported": False,
                 "status": "documented_not_convertible_to_standalone_srs",
                 "delivery": "Enable the native feature in the user's NextDNS profile; it is not a public domain feed.",
                 "conversion_strategy": "Do not synthesize domains or compile a guessed SRS. If this capability is required, use the same NextDNS profile as the active DNS provider and enable its native YouTube feature. This is separate from the eight local Hiddify SRS lists.",
@@ -173,7 +173,7 @@ def main():
             },
             "nextdns-reddit-ad-blocking": {
                 "type": "provider_side_feature",
-                "srs_supported": false,
+                "srs_supported": False,
                 "status": "documented_not_convertible_to_standalone_srs",
                 "delivery": "Enable the native feature in the user's NextDNS profile; it is not a public domain feed.",
                 "conversion_strategy": "Do not synthesize domains or compile a guessed SRS. If this capability is required, use the same NextDNS profile as the active DNS provider and enable its native Reddit feature. This is separate from the eight local Hiddify SRS lists.",
