@@ -1,0 +1,64 @@
+name: Build rule sets
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 4 * * *"
+  push:
+    paths:
+      - "scripts/**"
+      - ".github/workflows/build-rules.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-rule-sets
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install sing-box
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="1.12.12"
+          curl -fsSL "https://github.com/SagerNet/sing-box/releases/download/v${VERSION}/sing-box-${VERSION}-linux-amd64.tar.gz" -o /tmp/sing-box.tar.gz
+          mkdir -p /tmp/sing-box
+          tar -xzf /tmp/sing-box.tar.gz -C /tmp/sing-box
+          BIN="$(find /tmp/sing-box -type f -name sing-box | head -n1)"
+          test -n "$BIN"
+          sudo install "$BIN" /usr/local/bin/sing-box
+          sing-box version
+      - name: Fetch feeds and generate JSON
+        run: python scripts/build_rules.py
+      - name: Compile and validate SRS
+        shell: bash
+        run: |
+          set -euo pipefail
+          for json in rules/*.json; do
+            name="$(basename "$json" .json)"
+            sing-box rule-set compile "$json" -o "rules/$name.srs"
+            test -s "rules/$name.srs"
+          done
+          for srs in rules/*.srs; do
+            sing-box rule-set decompile "$srs" >/dev/null
+          done
+      - name: Commit generated rule sets
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rules/
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "chore: update generated rule sets"
+            git push
+          fi
