@@ -60,3 +60,6 @@ Open Actions → Build rule sets → Run workflow. After a successful run, use t
 Do not add a separate global allow-exceptions SRS. Exceptions are already scoped inside the corresponding rule set.
 
 Enable lists incrementally and inspect Hiddify's query/connection logs for false positives before enabling all lists together.
+
+
+<!-- uBlock Origin DNS-feed build trigger -->
