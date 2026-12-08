@@ -29,10 +29,10 @@ STATIC_SOURCES = {
     # HaGeZi native tracker list; this is tracking protection, not guaranteed ad removal.
     "tiktok-tracker": [("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.tiktok.txt", "adblock")],
     # AdGuard mobile filter identifies these X ad API hosts; DNS cannot preserve its Android app scope.
-    "x-ads-trackers": [("https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/main/sources/x-ads-trackers.txt", "adblock")],
+    "x-ads-trackers": [("https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/feature/mobile-social-app-srs/sources/x-ads-trackers.txt", "adblock")],
     "social-app-trackers": [
         ("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.tiktok.txt", "adblock"),
-        ("https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/main/sources/x-ads-trackers.txt", "adblock"),
+        ("https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/feature/mobile-social-app-srs/sources/x-ads-trackers.txt", "adblock"),
     ],
     # uBlock Origin default network-capable feeds (verified against gorhill/uBlock rulesets.json).
     "ublock-filters-ads": [("https://ublockorigin.github.io/uAssets/filters/filters.min.txt", "adblock")],
