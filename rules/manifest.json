@@ -74,13 +74,13 @@
         {
           "url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/feature/youtube-spotify-ads-srs/sources/youtube-spotify-ads.txt",
           "format": "adblock",
-          "parsed_block_domains": 17,
+          "parsed_block_domains": 19,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 0
         }
       ],
-      "block_domains_before_exclusions": 17,
-      "block_domains_after_exact_exclusion": 17,
+      "block_domains_before_exclusions": 19,
+      "block_domains_after_exact_exclusion": 19,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
