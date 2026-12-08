@@ -24,6 +24,8 @@ ADGUARD_MOBILE_DEF = "https://raw.githubusercontent.com/nextdns/blocklists/main/
 IANA_TLDS = "https://data.iana.org/TLD/tlds-alpha-by-domain.txt"
 
 STATIC_SOURCES = {
+    # Conservative app-specific ad endpoints; excludes shared media delivery hosts.
+    "youtube-spotify-ads": [("https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/main/sources/youtube-spotify-ads.txt", "adblock")],
     # uBlock Origin default network-capable feeds (verified against gorhill/uBlock rulesets.json).
     "ublock-filters-ads": [("https://ublockorigin.github.io/uAssets/filters/filters.min.txt", "adblock")],
     "ublock-filters-privacy": [("https://ublockorigin.github.io/uAssets/filters/privacy.min.txt", "adblock")],
