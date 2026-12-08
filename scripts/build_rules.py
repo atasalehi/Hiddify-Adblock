@@ -303,6 +303,34 @@ def main():
         "note": "Union of the eight uBlock DNS-compatible feeds; duplicate domains are removed within identical exception scopes. Distinct exception scopes remain separate to prevent one feed exclusion from overriding another feed block.",
     }
 
+    # Publish one importable SRS containing every independently generated
+    # blocking set. Keep each source rule intact so its own exceptions remain
+    # scoped to that source; do not flatten exceptions into a global allow-list.
+    combined_rules = []
+    included_sets = []
+    for json_path in sorted(OUT.glob("*.json")):
+        if json_path.name in {"manifest.json", "ublock-complete.json", "hiddify-adblock.json"}:
+            continue
+        payload = json.loads(json_path.read_text(encoding="utf-8"))
+        rules = payload.get("rules", [])
+        if not rules:
+            raise RuntimeError(f"{json_path.name}: no rules available for combined SRS")
+        combined_rules.extend(rules)
+        included_sets.append(json_path.stem)
+    if not combined_rules:
+        raise RuntimeError("Combined Hiddify rule set contains no rules")
+    (OUT / "hiddify-adblock.json").write_text(
+        json.dumps({"version": 3, "rules": combined_rules}, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+    manifest["combined_output"] = {
+        "file": "hiddify-adblock.srs",
+        "source_sets": included_sets,
+        "source_set_count": len(included_sets),
+        "exceptions_preserved_per_source": True,
+        "note": "One importable SRS; each source rule retains its own exception scope. ublock-complete is omitted because its eight component feeds are already included individually."
+    }
+
     (OUT / "manifest.json").write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
