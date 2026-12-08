@@ -24,6 +24,15 @@ ADGUARD_MOBILE_DEF = "https://raw.githubusercontent.com/nextdns/blocklists/main/
 IANA_TLDS = "https://data.iana.org/TLD/tlds-alpha-by-domain.txt"
 
 STATIC_SOURCES = {
+    # uBlock Origin default network-capable feeds (verified against gorhill/uBlock rulesets.json).
+    "ublock-filters-ads": [("https://ublockorigin.github.io/uAssets/filters/filters.min.txt", "adblock")],
+    "ublock-filters-privacy": [("https://ublockorigin.github.io/uAssets/filters/privacy.min.txt", "adblock")],
+    "ublock-quick-fixes": [("https://ublockorigin.github.io/uAssets/filters/quick-fixes.min.txt", "adblock")],
+    "ublock-badware": [("https://ublockorigin.github.io/uAssets/filters/badware.min.txt", "adblock")],
+    "ublock-easylist": [("https://ublockorigin.github.io/uAssets/thirdparties/easylist.txt", "adblock")],
+    "ublock-easyprivacy": [("https://ublockorigin.github.io/uAssets/thirdparties/easyprivacy.txt", "adblock")],
+    "ublock-peter-lowe": [("https://pgl.yoyo.org/adservers/serverlist.php?hostformat=hosts&showintro=1&mimetype=plaintext", "hosts")],
+    "ublock-urlhaus": [("https://malware-filter.gitlab.io/malware-filter/urlhaus-filter-hosts.txt", "hosts")],
     "oisd": [("https://big.oisd.nl/", "adblock")],
     "goodbye-ads": [("https://raw.githubusercontent.com/jerryn70/GoodbyeAds/master/Hosts/GoodbyeAds.txt", "hosts")],
     "hagezi-multi-pro-plus-plus": [("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.plus.txt", "adblock")],
