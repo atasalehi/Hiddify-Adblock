@@ -4,7 +4,7 @@ Generated sing-box binary rule sets (.srs) for Hiddify.
 
 ## Current scope
 
-Sixteen DNS/domain SRS rule sets are generated: the existing eight selected items plus eight additional uBlock Origin default network-capable feeds. The two NextDNS-only integrations remain documented in `rules/manifest.json`, not fabricated as SRS files:
+Seventeen DNS/domain SRS files are generated: eight existing selected lists, eight individual uBlock Origin default network-capable feeds, and one combined `ublock-complete.srs` that merges those eight uBlock feeds. The two NextDNS-only integrations remain documented in `rules/manifest.json`, not fabricated as SRS files:
 
 1. NextDNS Ads & Trackers (based on the public NextDNS Recommended definition)
 2. OISD
@@ -21,7 +21,7 @@ The NextDNS YouTube and Reddit ad-blocking features are provider-side features e
 
 ### Added uBlock Origin default feeds
 
-The build additionally compiles these feeds from the upstream URLs listed in the official `gorhill/uBlock` `platform/mv3/rulesets.json`: uBlock filters – Ads, Privacy, Quick fixes, Badware risks, EasyList, EasyPrivacy, Peter Lowe's Ads and tracking server list, and URLhaus. The `Unbreak` list is intentionally not emitted as a blocking SRS: it is a compatibility/exception list, not a DNS blocklist. uBlock's cosmetic selectors, scriptlets, request URL/path filters, and other browser-only behavior cannot be reproduced by a DNS rule set. The generated SRS files therefore provide a DNS-domain subset, not full uBlock Origin parity.
+The build additionally compiles these feeds from the upstream URLs listed in the official `gorhill/uBlock` `platform/mv3/rulesets.json`: uBlock filters – Ads, Privacy, Quick fixes, Badware risks, EasyList, EasyPrivacy, Peter Lowe's Ads and tracking server list, and URLhaus. The `Unbreak` list is intentionally not emitted as a blocking SRS: it is a compatibility/exception list, not a DNS blocklist. The generated `ublock-complete.srs` combines the eight DNS-compatible uBlock feeds. Duplicate domains are removed within identical exception scopes; different feeds’ exceptions remain scoped separately so an exception in one feed cannot accidentally unblock a domain blocked by another feed. uBlock's cosmetic selectors, scriptlets, request URL/path filters, and other browser-only behavior cannot be reproduced by a DNS rule set. The generated SRS files therefore provide a DNS-domain subset, not full uBlock Origin parity.
 
 ## Exception handling
 
@@ -48,14 +48,14 @@ GitHub Actions:
 - Uses Node.js 24 and the AdGuard Hostlist Compiler.
 - Runs parser regression tests.
 - Fetches the upstream definitions and feeds.
-- Generates sixteen sing-box JSON rule sets (eight existing lists plus eight uBlock Origin default feeds).
+- Generates seventeen sing-box JSON rule sets (eight existing lists, eight individual uBlock Origin feeds, and one combined uBlock set).
 - Compiles and decompiles every SRS with sing-box 1.14.8.
-- Fails unless exactly sixteen SRS files pass validation; the two NextDNS-native features are explicitly recorded as native-only integrations.
+- Fails unless exactly seventeen SRS files pass validation; the two NextDNS-native features are explicitly recorded as native-only integrations.
 - Checks out the latest branch head under serialized concurrency and pushes generated changes without rebasing stale binary artifacts.
 
 ## Hiddify usage
 
-Open Actions → Build rule sets → Run workflow. After a successful run, use the raw URLs for the sixteen `.srs` files under `rules/` in Hiddify's URLset rule editor. The two NextDNS-native features must be enabled in NextDNS itself and cannot be imported as Hiddify SRS files. Set each list's outbound to Block.
+Open Actions → Build rule sets → Run workflow. After a successful run, use the raw URLs for the seventeen `.srs` files under `rules/` in Hiddify's URLset rule editor. The two NextDNS-native features must be enabled in NextDNS itself and cannot be imported as Hiddify SRS files. Set each list's outbound to Block.
 
 Do not add a separate global allow-exceptions SRS. Exceptions are already scoped inside the corresponding rule set.
 
