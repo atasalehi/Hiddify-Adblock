@@ -299,8 +299,8 @@ def main():
     print(json.dumps({
         name: {
             "blocked": item["block_domains_after_exact_exclusion"],
-            "exceptions": item["exceptions_embedded_in_same_rule_set"],
-            "skipped": item["unsupported_or_non_domain_rules"],
+            "exceptions": item.get("exceptions_embedded_in_same_rule_set", item.get("exception_groups", 0)),
+            "skipped": item.get("unsupported_or_non_domain_rules", 0),
         }
         for name, item in manifest["sets"].items()
     }, indent=2))
