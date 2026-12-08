@@ -1,5 +1,4 @@
 {
-  "generated_utc": "2026-12-08T08:01:51.315092+00:00",
   "format": "sing-box rule-set source JSON, version 3",
   "sets": {
     "nextdns-ads-trackers": {
@@ -7,9 +6,9 @@
         {
           "url": "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts",
           "format": "hosts",
-          "parsed_block_domains": 43024,
+          "parsed_block_domains": 43025,
           "parsed_allow_rules": 0,
-          "unsupported_or_non_domain_rules": 2
+          "unsupported_or_non_domain_rules": 1
         },
         {
           "url": "https://raw.githubusercontent.com/jdlingyu/ad-wars/master/hosts",
@@ -26,12 +25,12 @@
           "unsupported_or_non_domain_rules": 0
         }
       ],
-      "block_domains_before_exclusions": 44427,
-      "block_domains_after_exact_exclusion": 44408,
+      "block_domains_before_exclusions": 44428,
+      "block_domains_after_exact_exclusion": 44409,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 33,
       "iana_tld_removed": 1,
-      "unsupported_or_non_domain_rules": 2,
+      "unsupported_or_non_domain_rules": 1,
       "exceptions_embedded_in_same_rule_set": 33
     },
     "adguard-dns-filter": {
@@ -39,17 +38,17 @@
         {
           "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
           "format": "abp",
-          "parsed_block_domains": 201050,
+          "parsed_block_domains": 201051,
           "parsed_allow_rules": 11,
-          "unsupported_or_non_domain_rules": 875
+          "unsupported_or_non_domain_rules": 874
         }
       ],
-      "block_domains_before_exclusions": 201050,
-      "block_domains_after_exact_exclusion": 201025,
+      "block_domains_before_exclusions": 201051,
+      "block_domains_after_exact_exclusion": 201026,
       "embedded_allow_rules": 11,
       "official_metadata_exclusions": 25,
       "iana_tld_removed": 0,
-      "unsupported_or_non_domain_rules": 875,
+      "unsupported_or_non_domain_rules": 874,
       "exceptions_embedded_in_same_rule_set": 36
     },
     "adguard-mobile-ads": {
@@ -75,17 +74,17 @@
         {
           "url": "https://big.oisd.nl/",
           "format": "adblock",
-          "parsed_block_domains": 216193,
+          "parsed_block_domains": 216213,
           "parsed_allow_rules": 0,
-          "unsupported_or_non_domain_rules": 20
+          "unsupported_or_non_domain_rules": 0
         }
       ],
-      "block_domains_before_exclusions": 216193,
-      "block_domains_after_exact_exclusion": 216193,
+      "block_domains_before_exclusions": 216213,
+      "block_domains_after_exact_exclusion": 216213,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
-      "unsupported_or_non_domain_rules": 20,
+      "unsupported_or_non_domain_rules": 0,
       "exceptions_embedded_in_same_rule_set": 0
     },
     "goodbye-ads": {
@@ -93,17 +92,17 @@
         {
           "url": "https://raw.githubusercontent.com/jerryn70/GoodbyeAds/master/Hosts/GoodbyeAds.txt",
           "format": "hosts",
-          "parsed_block_domains": 190451,
+          "parsed_block_domains": 190455,
           "parsed_allow_rules": 0,
-          "unsupported_or_non_domain_rules": 5
+          "unsupported_or_non_domain_rules": 1
         }
       ],
-      "block_domains_before_exclusions": 190451,
-      "block_domains_after_exact_exclusion": 190451,
+      "block_domains_before_exclusions": 190455,
+      "block_domains_after_exact_exclusion": 190455,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
-      "unsupported_or_non_domain_rules": 5,
+      "unsupported_or_non_domain_rules": 1,
       "exceptions_embedded_in_same_rule_set": 0
     },
     "hagezi-multi-pro-plus-plus": {
@@ -111,17 +110,17 @@
         {
           "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.plus.txt",
           "format": "adblock",
-          "parsed_block_domains": 234279,
+          "parsed_block_domains": 234300,
           "parsed_allow_rules": 0,
-          "unsupported_or_non_domain_rules": 21
+          "unsupported_or_non_domain_rules": 0
         }
       ],
-      "block_domains_before_exclusions": 234279,
-      "block_domains_after_exact_exclusion": 234279,
+      "block_domains_before_exclusions": 234300,
+      "block_domains_after_exact_exclusion": 234300,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
-      "unsupported_or_non_domain_rules": 21,
+      "unsupported_or_non_domain_rules": 0,
       "exceptions_embedded_in_same_rule_set": 0
     },
     "easylist-dns-subset": {
@@ -129,13 +128,13 @@
         {
           "url": "https://easylist.to/easylist/easylist.txt",
           "format": "adblock",
-          "parsed_block_domains": 47722,
+          "parsed_block_domains": 47723,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 67
         }
       ],
-      "block_domains_before_exclusions": 47722,
-      "block_domains_after_exact_exclusion": 47722,
+      "block_domains_before_exclusions": 47723,
+      "block_domains_after_exact_exclusion": 47723,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
