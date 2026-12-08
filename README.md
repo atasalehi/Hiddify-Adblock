@@ -4,7 +4,7 @@ Generated sing-box binary rule sets (.srs) for Hiddify.
 
 ## Current scope
 
-Eighteen DNS/domain SRS files are generated: eight existing selected lists, eight individual uBlock Origin default network-capable feeds, one combined `ublock-complete.srs` that merges those eight uBlock feeds, and one experimental combined `youtube-spotify-ads.srs` with conservative ad/tracker endpoints for YouTube, Spotify, and a small Reddit telemetry subset. The two NextDNS-only integrations remain documented in `rules/manifest.json`, not fabricated as SRS files:
+Twenty-one DNS/domain SRS files are generated: eight existing selected lists, eight individual uBlock Origin default network-capable feeds, one combined `ublock-complete.srs`, one experimental `youtube-spotify-ads.srs`, and three social-app tracker sets (`tiktok-tracker.srs`, `x-ads-trackers.srs`, and `social-app-trackers.srs`). The two NextDNS-only integrations remain documented in `rules/manifest.json`, not fabricated as SRS files:
 
 1. NextDNS Ads & Trackers (based on the public NextDNS Recommended definition)
 2. OISD
@@ -48,20 +48,30 @@ GitHub Actions:
 - Uses Node.js 24 and the AdGuard Hostlist Compiler.
 - Runs parser regression tests.
 - Fetches the upstream definitions and feeds.
-- Generates eighteen sing-box JSON rule sets (eight selected lists, eight individual uBlock Origin feeds, one combined uBlock set, and one combined YouTube/Spotify/Reddit set).
+- Generates twenty-one sing-box JSON rule sets (eight selected lists, eight individual uBlock Origin feeds, one combined uBlock set, one YouTube/Spotify/Reddit set, and three social-app tracker sets).
 - Compiles and decompiles every SRS with sing-box 1.14.8.
-- Fails unless exactly eighteen SRS files pass validation; the two NextDNS-native features are explicitly recorded as native-only integrations.
+- Fails unless exactly twenty-one SRS files pass validation; the two NextDNS-native features are explicitly recorded as native-only integrations.
 - Checks out the latest branch head under serialized concurrency and pushes generated changes without rebasing stale binary artifacts.
 
 ## Hiddify usage
 
-Open Actions → Build rule sets → Run workflow. After a successful run, use the raw URLs for the eighteen `.srs` files under `rules/` in Hiddify's URLset rule editor. The two NextDNS-native features must be enabled in NextDNS itself and cannot be imported as Hiddify SRS files. The combined YouTube/Spotify/Reddit SRS avoids `googlevideo.com` and Spotify audio-delivery endpoints; it reduces selected third-party ad/tracking requests but cannot reproduce NextDNS's special YouTube or Reddit ad-removal behavior. Set each list's outbound to Block.
+Open Actions → Build rule sets → Run workflow. After a successful run, use the raw URLs for the twenty-one `.srs` files under `rules/` in Hiddify's URLset rule editor. The two NextDNS-native features must be enabled in NextDNS itself and cannot be imported as Hiddify SRS files. The combined YouTube/Spotify/Reddit SRS avoids `googlevideo.com` and Spotify audio-delivery endpoints; it reduces selected third-party ad/tracking requests but cannot reproduce NextDNS's special YouTube or Reddit ad-removal behavior. Set each list's outbound to Block.
 
 Do not add a separate global allow-exceptions SRS. Exceptions are already scoped inside the corresponding rule set.
 
 Enable lists incrementally and inspect Hiddify's query/connection logs for false positives before enabling all lists together.
 
 <!-- uBlock Origin DNS-feed build trigger -->
+
+## Social app tracker rule sets
+
+- `tiktok-tracker.srs` is compiled from HaGeZi's official `native.tiktok.txt`. It targets native tracking/fingerprinting endpoints and is not a guarantee of removing TikTok feed ads. The upstream list also contains ByteDance/CapCut-related endpoints; test the apps you use.
+- `x-ads-trackers.srs` is compiled from the two X ad API hostnames documented in AdGuard's mobile filter: `ads-api.x.com` and `ads-api.twitter.com`. AdGuard scopes these rules to Android app identifiers; DNS SRS cannot preserve that app/package scope, so this generated set blocks the hostnames globally. Treat it as experimental and test X login, posting, media and notifications.
+- `social-app-trackers.srs` combines the TikTok tracker source and the curated X ad API source. It is a convenience aggregate, not a separate source of additional coverage.
+- Instagram, Snapchat and Telegram do not currently have a verified, safe, app-exclusive DNS feed in this project. Their core domains and shared APIs are intentionally not blocked. Telegram sponsored messages and social-feed ads cannot be reliably removed by a generic DNS SRS.
+- Mobile games: keep using `adguard-mobile-ads.srs`; it is already the project's mobile-ad list. Creating another copy under a games-only name would duplicate the same feed and DNS cannot retain per-game app scope.
+
+Enable these lists individually, inspect Hiddify query logs, and verify sign-in, feed loading, notifications, media playback and rewarded-ad behavior before keeping them enabled.
 
 ## YouTube + Spotify + Reddit experimental rule set
 
