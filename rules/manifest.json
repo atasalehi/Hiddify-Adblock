@@ -1,82 +1,179 @@
 {
-  "generated_utc": "2026-12-08T07:53:05.857395+00:00",
-  "sources": {
-    "nextdns-ads-trackers": [
-      {
-        "url": "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts",
-        "parsed_domains": 80608
-      },
-      {
-        "url": "https://raw.githubusercontent.com/jdlingyu/ad-wars/master/hosts",
-        "parsed_domains": 1645
-      },
-      {
-        "url": "https://raw.githubusercontent.com/tiuxo/hosts/master/ads",
-        "parsed_domains": 1729
-      }
-    ],
-    "oisd": [
-      {
-        "url": "https://big.oisd.nl/",
-        "parsed_domains": 216193
-      }
-    ],
-    "adguard-mobile-ads": [
-      {
-        "url": "https://filters.adtidy.org/windows/filters/11.txt",
-        "parsed_domains": 1025
-      }
-    ],
-    "adguard-dns-filter": [
-      {
-        "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt",
-        "parsed_domains": 201118
-      }
-    ],
-    "goodbye-ads": [
-      {
-        "url": "https://raw.githubusercontent.com/jerryn70/GoodbyeAds/master/Hosts/GoodbyeAds.txt",
-        "parsed_domains": 277740
-      }
-    ],
-    "hagezi-multi-pro-plus-plus": [
-      {
-        "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.plus.txt",
-        "parsed_domains": 234280
-      }
-    ],
-    "easylist-dns-subset": [
-      {
-        "url": "https://easylist.to/easylist/easylist.txt",
-        "parsed_domains": 50517
-      }
-    ],
-    "shadowwhisperer-tracking": [
-      {
-        "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_69.txt",
-        "parsed_domains": 132341
-      }
-    ]
-  },
-  "counts": {
-    "nextdns-ads-trackers": 81846,
-    "oisd": 216193,
-    "adguard-mobile-ads": 1025,
-    "adguard-dns-filter": 201118,
-    "goodbye-ads": 277740,
-    "hagezi-multi-pro-plus-plus": 234280,
-    "easylist-dns-subset": 50517,
-    "shadowwhisperer-tracking": 132341,
-    "allow-exceptions": 57
+  "generated_utc": "2026-12-08T08:01:51.315092+00:00",
+  "format": "sing-box rule-set source JSON, version 3",
+  "sets": {
+    "nextdns-ads-trackers": {
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts",
+          "format": "hosts",
+          "parsed_block_domains": 43024,
+          "parsed_allow_rules": 0,
+          "unsupported_or_non_domain_rules": 2
+        },
+        {
+          "url": "https://raw.githubusercontent.com/jdlingyu/ad-wars/master/hosts",
+          "format": "hosts",
+          "parsed_block_domains": 1408,
+          "parsed_allow_rules": 0,
+          "unsupported_or_non_domain_rules": 0
+        },
+        {
+          "url": "https://raw.githubusercontent.com/tiuxo/hosts/master/ads",
+          "format": "hosts",
+          "parsed_block_domains": 1345,
+          "parsed_allow_rules": 0,
+          "unsupported_or_non_domain_rules": 0
+        }
+      ],
+      "block_domains_before_exclusions": 44427,
+      "block_domains_after_exact_exclusion": 44408,
+      "embedded_allow_rules": 0,
+      "official_metadata_exclusions": 33,
+      "iana_tld_removed": 1,
+      "unsupported_or_non_domain_rules": 2,
+      "exceptions_embedded_in_same_rule_set": 33
+    },
+    "adguard-dns-filter": {
+      "sources": [
+        {
+          "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
+          "format": "abp",
+          "parsed_block_domains": 201050,
+          "parsed_allow_rules": 11,
+          "unsupported_or_non_domain_rules": 875
+        }
+      ],
+      "block_domains_before_exclusions": 201050,
+      "block_domains_after_exact_exclusion": 201025,
+      "embedded_allow_rules": 11,
+      "official_metadata_exclusions": 25,
+      "iana_tld_removed": 0,
+      "unsupported_or_non_domain_rules": 875,
+      "exceptions_embedded_in_same_rule_set": 36
+    },
+    "adguard-mobile-ads": {
+      "sources": [
+        {
+          "url": "https://filters.adtidy.org/extension/chromium/filters/11.txt",
+          "format": "abp",
+          "parsed_block_domains": 892,
+          "parsed_allow_rules": 1,
+          "unsupported_or_non_domain_rules": 59
+        }
+      ],
+      "block_domains_before_exclusions": 892,
+      "block_domains_after_exact_exclusion": 892,
+      "embedded_allow_rules": 1,
+      "official_metadata_exclusions": 0,
+      "iana_tld_removed": 0,
+      "unsupported_or_non_domain_rules": 59,
+      "exceptions_embedded_in_same_rule_set": 1
+    },
+    "oisd": {
+      "sources": [
+        {
+          "url": "https://big.oisd.nl/",
+          "format": "adblock",
+          "parsed_block_domains": 216193,
+          "parsed_allow_rules": 0,
+          "unsupported_or_non_domain_rules": 20
+        }
+      ],
+      "block_domains_before_exclusions": 216193,
+      "block_domains_after_exact_exclusion": 216193,
+      "embedded_allow_rules": 0,
+      "official_metadata_exclusions": 0,
+      "iana_tld_removed": 0,
+      "unsupported_or_non_domain_rules": 20,
+      "exceptions_embedded_in_same_rule_set": 0
+    },
+    "goodbye-ads": {
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/jerryn70/GoodbyeAds/master/Hosts/GoodbyeAds.txt",
+          "format": "hosts",
+          "parsed_block_domains": 190451,
+          "parsed_allow_rules": 0,
+          "unsupported_or_non_domain_rules": 5
+        }
+      ],
+      "block_domains_before_exclusions": 190451,
+      "block_domains_after_exact_exclusion": 190451,
+      "embedded_allow_rules": 0,
+      "official_metadata_exclusions": 0,
+      "iana_tld_removed": 0,
+      "unsupported_or_non_domain_rules": 5,
+      "exceptions_embedded_in_same_rule_set": 0
+    },
+    "hagezi-multi-pro-plus-plus": {
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.plus.txt",
+          "format": "adblock",
+          "parsed_block_domains": 234279,
+          "parsed_allow_rules": 0,
+          "unsupported_or_non_domain_rules": 21
+        }
+      ],
+      "block_domains_before_exclusions": 234279,
+      "block_domains_after_exact_exclusion": 234279,
+      "embedded_allow_rules": 0,
+      "official_metadata_exclusions": 0,
+      "iana_tld_removed": 0,
+      "unsupported_or_non_domain_rules": 21,
+      "exceptions_embedded_in_same_rule_set": 0
+    },
+    "easylist-dns-subset": {
+      "sources": [
+        {
+          "url": "https://easylist.to/easylist/easylist.txt",
+          "format": "adblock",
+          "parsed_block_domains": 47722,
+          "parsed_allow_rules": 0,
+          "unsupported_or_non_domain_rules": 67
+        }
+      ],
+      "block_domains_before_exclusions": 47722,
+      "block_domains_after_exact_exclusion": 47722,
+      "embedded_allow_rules": 0,
+      "official_metadata_exclusions": 0,
+      "iana_tld_removed": 0,
+      "unsupported_or_non_domain_rules": 67,
+      "exceptions_embedded_in_same_rule_set": 0
+    },
+    "shadowwhisperer-tracking": {
+      "sources": [
+        {
+          "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_69.txt",
+          "format": "adblock",
+          "parsed_block_domains": 132341,
+          "parsed_allow_rules": 0,
+          "unsupported_or_non_domain_rules": 0
+        }
+      ],
+      "block_domains_before_exclusions": 132341,
+      "block_domains_after_exact_exclusion": 132341,
+      "embedded_allow_rules": 0,
+      "official_metadata_exclusions": 0,
+      "iana_tld_removed": 0,
+      "unsupported_or_non_domain_rules": 0,
+      "exceptions_embedded_in_same_rule_set": 0
+    }
   },
   "notes": [
-    "YouTube and Reddit NextDNS beta features have no verified public feed; no synthetic SRS files are generated.",
-    "EasyList is reduced to domain-only DNS-compatible rules; cosmetic rules are omitted.",
-    "NextDNS exclusions are preserved, but its sanitizer pipeline is not replicated.",
-    "Place allow-exceptions before all blocking rules in Hiddify."
+    "Source-specific exceptions are embedded in each matching block rule-set using logical AND plus inverted exception match.",
+    "No global allow-exceptions rule-set is generated: Hiddify uses first-match routing, so a global allow rule could override unrelated lists.",
+    "YouTube and Reddit NextDNS beta ad-blocking are not public DNS feeds and are not fabricated as SRS files.",
+    "ABP conversion uses AdGuard Hostlist Compiler; only validated domain-based rules are emitted as domain_suffix rules.",
+    "Cosmetic, scriptlet, URL-path, regex, IP and other non-domain rules are not representable as domain_suffix rules and are counted as skipped.",
+    "NextDNS definition declares url-shorteners, bin-hostnames, bin-domains and ddns sanitizers. Their exact upstream sanitizer datasets/algorithms are not publicly specified in the definition; this build does not claim full NextDNS parity for those stages."
   ],
-  "exclusion_sources": [
-    "https://raw.githubusercontent.com/nextdns/blocklists/main/blocklists/nextdns-recommended.json",
-    "https://raw.githubusercontent.com/nextdns/blocklists/main/blocklists/adguard-dns-filter.json"
-  ]
+  "nextdns_sanitizers": {
+    "iana-tlds": "applied using IANA root-zone TLD list",
+    "url-shorteners": "not replicated; no canonical sanitizer dataset exposed by definition",
+    "bin-hostnames": "not replicated; no canonical sanitizer dataset exposed by definition",
+    "bin-domains": "not replicated; no canonical sanitizer dataset exposed by definition",
+    "ddns": "not replicated; no canonical sanitizer dataset exposed by definition"
+  }
 }
