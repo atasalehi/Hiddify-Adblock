@@ -232,6 +232,7 @@ def main():
         **STATIC_SOURCES,
     }
 
+    ublock_aggregate_groups = {}
     for name, feeds in sources_by_name.items():
         blocked, embedded_allow, skipped, records = compile_sources(feeds, name)
         exceptions = set(embedded_allow)
@@ -251,6 +252,11 @@ def main():
         if not blocked:
             raise RuntimeError(f"{name}: all domains removed after exclusions")
         payload = build_rule(blocked, exceptions)
+        if name.startswith("ublock-"):
+            # Keep each feed's exceptions scoped to its own domains. Merge domains
+            # only when their exception sets are identical.
+            key = frozenset(exceptions)
+            ublock_aggregate_groups.setdefault(key, set()).update(blocked)
         (OUT / f"{name}.json").write_text(
             json.dumps(payload, separators=(",", ":")) + "\n", encoding="utf-8"
         )
@@ -269,6 +275,23 @@ def main():
             "unsupported_or_non_domain_rules": skipped,
             "exceptions_embedded_in_same_rule_set": len(exceptions),
         }
+
+    aggregate_rules = []
+    for exception_group, domains in sorted(ublock_aggregate_groups.items(), key=lambda item: sorted(item[0])):
+        aggregate_rules.extend(build_rule(domains, set(exception_group))["rules"])
+    if not aggregate_rules:
+        raise RuntimeError("uBlock aggregate contains no rules")
+    (OUT / "ublock-complete.json").write_text(
+        json.dumps({"version": 3, "rules": aggregate_rules}, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+    manifest["sets"]["ublock-complete"] = {
+        "aggregates": sorted(name for name in STATIC_SOURCES if name.startswith("ublock-")),
+        "block_domains_after_exact_exclusion": sum(len(domains) for domains in ublock_aggregate_groups.values()),
+        "exception_groups": len(ublock_aggregate_groups),
+        "exceptions_preserved_per_source": True,
+        "note": "Union of the eight uBlock DNS-compatible feeds; duplicate domains are removed within identical exception scopes. Distinct exception scopes remain separate to prevent one feed exclusion from overriding another feed block.",
+    }
 
     (OUT / "manifest.json").write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
