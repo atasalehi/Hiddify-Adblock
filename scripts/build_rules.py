@@ -72,10 +72,12 @@ def compile_adblock(text, label, input_type="adblock"):
         source = Path(tmp) / "source.txt"
         output = Path(tmp) / "compiled.txt"
         source.write_text(text, encoding="utf-8")
-        subprocess.run(
+        process = subprocess.run(
             ["hostlist-compiler", "-i", str(source), "-t", input_type, "-o", str(output)],
-            check=True, capture_output=True, text=True, timeout=180,
+            check=False, capture_output=True, text=True, timeout=180,
         )
+        if process.returncode != 0:
+            raise RuntimeError(f"{label}: Hostlist Compiler failed: {process.stderr[-4000:]}")
         compiled = output.read_text(encoding="utf-8", errors="replace")
 
     blocked, allowed = set(), set()
@@ -109,7 +111,8 @@ def compile_sources(sources, name):
     source_records = []
     for url, fmt in sources:
         raw = get(url)
-        b, a, s = compile_adblock(raw, name, input_type=fmt)
+        compiler_type = "hosts" if fmt == "hosts" else "adblock"
+        b, a, s = compile_adblock(raw, name, input_type=compiler_type)
         if len(b) < 10:
             raise RuntimeError(f"Feed too small or unsupported: {name}: {url}")
         blocked.update(b)
