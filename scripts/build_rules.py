@@ -28,7 +28,7 @@ STATIC_SOURCES = {
     "youtube-spotify-ads": [("https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/main/sources/youtube-spotify-ads.txt", "adblock")],
     # HaGeZi native tracker list; this is tracking protection, not guaranteed ad removal.
     "tiktok-tracker": [("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.tiktok.txt", "adblock")],
-    # AdGuard mobile filter identifies these X ad API hosts; DNS cannot preserve its Android app scope.
+    # AdGuard SpywareFilter mobile section lists plain X ad API domain rules without $app scope; SRS remains global.
     "x-ads-trackers": [("https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/main/sources/x-ads-trackers.txt", "adblock")],
     "social-app-trackers": [
         ("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.tiktok.txt", "adblock"),
@@ -237,17 +237,33 @@ def main():
             "NextDNS definition declares url-shorteners, bin-hostnames, bin-domains and ddns sanitizers. Their exact upstream sanitizer datasets/algorithms are not publicly specified in the definition; this build does not claim full NextDNS parity for those stages.",
         ],
         "nextdns_sanitizers": {
-            "iana-tlds": "applied using IANA root-zone TLD list",
-            "url-shorteners": "not replicated; no canonical sanitizer dataset exposed by definition",
-            "bin-hostnames": "not replicated; no canonical sanitizer dataset exposed by definition",
-            "bin-domains": "not replicated; no canonical sanitizer dataset exposed by definition",
-            "ddns": "not replicated; no canonical sanitizer dataset exposed by definition",
+            "iana-tlds": "applied using the live IANA root-zone TLD list",
+            "url-shorteners": "not replicated; the public blocklist definition names the stage but does not specify its authoritative data snapshot, matching semantics, or version",
+            "bin-hostnames": "not replicated; the public blocklist definition names the stage but does not specify its authoritative data snapshot, matching semantics, or version",
+            "bin-domains": "not replicated; the public blocklist definition names the stage but does not specify its authoritative data snapshot, matching semantics, or version",
+            "ddns": "not replicated; the public blocklist definition names the stage but does not specify its authoritative data snapshot, matching semantics, or version",
         },
     }
 
-    nextdns_def = json.loads(get(NEXTDNS_RECOMMENDED))
+    nextdns_definition_text = get(NEXTDNS_RECOMMENDED)
+    nextdns_def = json.loads(nextdns_definition_text)
     nextdns_sources = [(item["url"], item["format"]) for item in nextdns_def["sources"]]
     nextdns_exceptions = {normalize_exception(x) for x in nextdns_def.get("exclusions", [])}
+    official_sanitizers = list(nextdns_def.get("sanitizers", []))
+    implemented_sanitizers = ["iana-tlds"]
+    manifest["nextdns_definition"] = {
+        "url": NEXTDNS_RECOMMENDED,
+        "source_count": len(nextdns_sources),
+        "sources": [{"url": url, "format": fmt} for url, fmt in nextdns_sources],
+        "official_exclusion_count": len(nextdns_exceptions),
+        "official_exclusions": sorted(nextdns_exceptions),
+        "official_sanitizers": official_sanitizers,
+        "implemented_sanitizers": implemented_sanitizers,
+        "not_replicated_sanitizers": [
+            name for name in official_sanitizers if name not in implemented_sanitizers
+        ],
+        "parity": "partial; source feeds and official exclusions are imported, but not all upstream sanitizers are reproduced",
+    }
 
     adguard_def = json.loads(get(ADGUARD_DNS_DEF))
     adguard_source = adguard_def["source"]
