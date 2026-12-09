@@ -29,10 +29,10 @@ STATIC_SOURCES = {
     # HaGeZi native tracker list; this is tracking protection, not guaranteed ad removal.
     "tiktok-tracker": [("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.tiktok.txt", "adblock")],
     # AdGuard mobile filter identifies these X ad API hosts; DNS cannot preserve its Android app scope.
-    "x-ads-trackers": [("https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/feature/mobile-social-app-srs/sources/x-ads-trackers.txt", "adblock")],
+    "x-ads-trackers": [("https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/main/sources/x-ads-trackers.txt", "adblock")],
     "social-app-trackers": [
         ("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.tiktok.txt", "adblock"),
-        ("https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/feature/mobile-social-app-srs/sources/x-ads-trackers.txt", "adblock"),
+        ("https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/main/sources/x-ads-trackers.txt", "adblock"),
     ],
     # uBlock Origin default network-capable feeds (verified against gorhill/uBlock rulesets.json).
     "ublock-filters-ads": [("https://ublockorigin.github.io/uAssets/filters/filters.min.txt", "adblock")],
@@ -304,8 +304,9 @@ def main():
     }
 
     # The mobile-specific sources are published together as one SRS.
-    # Keep every other source independent; uBlock's eight feeds are published
-    # only through the single ublock-complete aggregate.
+    # Merge domains only when their exception scopes are identical. This removes
+    # overlap between the social aggregate and its standalone TikTok/X source sets
+    # without allowing an exception from one feed to weaken another feed.
     mobile_names = [
         "adguard-mobile-ads",
         "social-app-trackers",
@@ -313,24 +314,56 @@ def main():
         "x-ads-trackers",
         "youtube-spotify-ads",
     ]
-    mobile_rules = []
+    mobile_groups = {}
+    mobile_domain_occurrences = 0
     for name in mobile_names:
         payload = json.loads((OUT / f"{name}.json").read_text(encoding="utf-8"))
         if not payload.get("rules"):
             raise RuntimeError(f"{name}: no rules available for mobile aggregate")
-        mobile_rules.extend(payload["rules"])
+        for rule in payload["rules"]:
+            if rule.get("type") == "logical" and rule.get("mode") == "and":
+                block_rule = next(
+                    (item for item in rule.get("rules", [])
+                     if "domain_suffix" in item and not item.get("invert")),
+                    None,
+                )
+                exception_rule = next(
+                    (item for item in rule.get("rules", [])
+                     if "domain_suffix" in item and item.get("invert")),
+                    None,
+                )
+                if block_rule is None:
+                    raise RuntimeError(f"{name}: unsupported logical rule in mobile aggregate")
+                exceptions = frozenset(exception_rule["domain_suffix"]) if exception_rule else frozenset()
+                domains = set(block_rule["domain_suffix"])
+            elif "domain_suffix" in rule:
+                exceptions = frozenset()
+                domains = set(rule["domain_suffix"])
+            else:
+                raise RuntimeError(f"{name}: unsupported rule shape in mobile aggregate")
+            mobile_domain_occurrences += len(domains)
+            mobile_groups.setdefault(exceptions, set()).update(domains)
+
+    mobile_rules = []
+    for exception_group, domains in sorted(mobile_groups.items(), key=lambda item: sorted(item[0])):
+        mobile_rules.extend(build_rule(domains, set(exception_group))["rules"])
+    unique_mobile_domains = sum(len(domains) for domains in mobile_groups.values())
+    duplicate_mobile_domains_removed = mobile_domain_occurrences - unique_mobile_domains
     if not mobile_rules:
         raise RuntimeError("Mobile aggregate contains no rules")
     (OUT / "mobile-adblock.json").write_text(
-        json.dumps({"version": 3, "rules": mobile_rules}, separators=(",", ":")) + "\n",
+        json.dumps({"version": 3, "rules": mobile_rules}, separators=(",", ":")) + "\\n",
         encoding="utf-8",
     )
     manifest["mobile_output"] = {
         "file": "mobile-adblock.srs",
         "source_sets": mobile_names,
         "source_set_count": len(mobile_names),
+        "block_domain_occurrences_before_deduplication": mobile_domain_occurrences,
+        "unique_block_domains_after_deduplication": unique_mobile_domains,
+        "duplicate_domains_removed_within_identical_exception_scopes": duplicate_mobile_domains_removed,
         "exceptions_preserved_per_source": True,
-        "note": "Only the mobile/app-specific rules built for this project are combined here; unrelated general-purpose lists remain separate."
+        "note": "Overlapping domains are deduplicated only when their exception scopes are identical; distinct exception scopes remain separate.",
     }
 
     manifest["ublock_output"] = {
