@@ -65,7 +65,7 @@ jobs:
           assert len(ublock["source_sets"]) == 9
           assert "ublock-ubol-domains" in ublock["source_sets"]
           assert mobile["file"] == "mobile-adblock.srs"
-          assert mobile["source_set_count"] == len(mobile["source_sets"]) == 5
+          assert mobile["source_set_count"] == len(mobile["source_sets"]) == 6
           assert mobile["unique_block_domains_after_deduplication"] <= mobile["block_domain_occurrences_before_deduplication"]
           assert mobile["duplicate_domains_removed_within_identical_exception_scopes"] == (
               mobile["block_domain_occurrences_before_deduplication"]
