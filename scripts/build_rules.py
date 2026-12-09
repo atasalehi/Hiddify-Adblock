@@ -321,7 +321,10 @@ def main():
     sources_by_name = {
         "nextdns-ads-trackers": nextdns_sources,
         "adguard-dns-filter": [(adguard_source["url"], adguard_source["format"])],
-        "adguard-mobile-ads": [(mobile_source["url"], mobile_source["format"])],
+        "adguard-mobile-ads": [
+            (mobile_source["url"], mobile_source["format"]),
+            ("https://raw.githubusercontent.com/AdAway/adaway.github.io/master/hosts.txt", "hosts"),
+        ],
         **STATIC_SOURCES,
     }
 
