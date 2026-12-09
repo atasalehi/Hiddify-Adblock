@@ -52,6 +52,31 @@ jobs:
         run: python -m unittest discover -s scripts -p 'test_*.py' -v
       - name: Fetch feeds and generate JSON
         run: python scripts/build_rules.py
+      - name: Validate mobile aggregate metadata
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          manifest = json.loads(Path("rules/manifest.json").read_text(encoding="utf-8"))
+          mobile = manifest["mobile_output"]
+          assert mobile["file"] == "mobile-adblock.srs"
+          assert mobile["source_set_count"] == len(mobile["source_sets"]) == 5
+          assert mobile["unique_block_domains_after_deduplication"] <= mobile["block_domain_occurrences_before_deduplication"]
+          assert mobile["duplicate_domains_removed_within_identical_exception_scopes"] == (
+              mobile["block_domain_occurrences_before_deduplication"]
+              - mobile["unique_block_domains_after_deduplication"]
+          )
+          urls = [
+              source["url"]
+              for item in manifest["sets"].values()
+              for source in item.get("sources", [])
+          ]
+          assert not any("feature/mobile-social-app-srs" in url for url in urls)
+          print("Mobile aggregate metadata and main-branch source URLs validated.")
+          print(f"Unique domains: {mobile['unique_block_domains_after_deduplication']}")
+          print(f"Duplicate domains removed: {mobile['duplicate_domains_removed_within_identical_exception_scopes']}")
+          PY
       - name: Compile and validate SRS
         shell: bash
         run: |
