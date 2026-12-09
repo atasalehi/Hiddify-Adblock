@@ -6,7 +6,7 @@
         {
           "url": "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts",
           "format": "hosts",
-          "parsed_block_domains": 43025,
+          "parsed_block_domains": 46658,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 1
         },
@@ -25,8 +25,8 @@
           "unsupported_or_non_domain_rules": 0
         }
       ],
-      "block_domains_before_exclusions": 44428,
-      "block_domains_after_exact_exclusion": 44409,
+      "block_domains_before_exclusions": 48061,
+      "block_domains_after_exact_exclusion": 48042,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 33,
       "iana_tld_removed": 1,
@@ -38,17 +38,17 @@
         {
           "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
           "format": "abp",
-          "parsed_block_domains": 201332,
+          "parsed_block_domains": 201564,
           "parsed_allow_rules": 11,
-          "unsupported_or_non_domain_rules": 875
+          "unsupported_or_non_domain_rules": 882
         }
       ],
-      "block_domains_before_exclusions": 201332,
-      "block_domains_after_exact_exclusion": 201307,
+      "block_domains_before_exclusions": 201564,
+      "block_domains_after_exact_exclusion": 201539,
       "embedded_allow_rules": 11,
       "official_metadata_exclusions": 25,
       "iana_tld_removed": 0,
-      "unsupported_or_non_domain_rules": 875,
+      "unsupported_or_non_domain_rules": 882,
       "exceptions_embedded_in_same_rule_set": 36
     },
     "adguard-mobile-ads": {
@@ -56,13 +56,13 @@
         {
           "url": "https://filters.adtidy.org/extension/chromium/filters/11.txt",
           "format": "abp",
-          "parsed_block_domains": 892,
+          "parsed_block_domains": 893,
           "parsed_allow_rules": 1,
           "unsupported_or_non_domain_rules": 59
         }
       ],
-      "block_domains_before_exclusions": 892,
-      "block_domains_after_exact_exclusion": 892,
+      "block_domains_before_exclusions": 893,
+      "block_domains_after_exact_exclusion": 893,
       "embedded_allow_rules": 1,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -110,13 +110,13 @@
         {
           "url": "https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/mobile.txt",
           "format": "adguard-mobile-exact",
-          "parsed_block_domains": 1118,
+          "parsed_block_domains": 1120,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 213
         }
       ],
-      "block_domains_before_exclusions": 1118,
-      "block_domains_after_exact_exclusion": 1118,
+      "block_domains_before_exclusions": 1120,
+      "block_domains_after_exact_exclusion": 1120,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -171,17 +171,17 @@
         {
           "url": "https://ublockorigin.github.io/uAssets/filters/filters.min.txt",
           "format": "adblock",
-          "parsed_block_domains": 343,
+          "parsed_block_domains": 336,
           "parsed_allow_rules": 0,
-          "unsupported_or_non_domain_rules": 22
+          "unsupported_or_non_domain_rules": 29
         }
       ],
-      "block_domains_before_exclusions": 343,
-      "block_domains_after_exact_exclusion": 343,
+      "block_domains_before_exclusions": 336,
+      "block_domains_after_exact_exclusion": 336,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
-      "unsupported_or_non_domain_rules": 22,
+      "unsupported_or_non_domain_rules": 29,
       "exceptions_embedded_in_same_rule_set": 0
     },
     "ublock-filters-privacy": {
@@ -207,17 +207,17 @@
         {
           "url": "https://ublockorigin.github.io/uAssets/filters/quick-fixes.min.txt",
           "format": "adblock",
-          "parsed_block_domains": 6,
+          "parsed_block_domains": 3,
           "parsed_allow_rules": 0,
-          "unsupported_or_non_domain_rules": 2
+          "unsupported_or_non_domain_rules": 5
         }
       ],
-      "block_domains_before_exclusions": 6,
-      "block_domains_after_exact_exclusion": 6,
+      "block_domains_before_exclusions": 3,
+      "block_domains_after_exact_exclusion": 3,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
-      "unsupported_or_non_domain_rules": 2,
+      "unsupported_or_non_domain_rules": 5,
       "exceptions_embedded_in_same_rule_set": 0
     },
     "ublock-badware": {
@@ -243,13 +243,13 @@
         {
           "url": "https://ublockorigin.github.io/uAssets/thirdparties/easylist.txt",
           "format": "adblock",
-          "parsed_block_domains": 47957,
+          "parsed_block_domains": 48151,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 67
         }
       ],
-      "block_domains_before_exclusions": 47957,
-      "block_domains_after_exact_exclusion": 47957,
+      "block_domains_before_exclusions": 48151,
+      "block_domains_after_exact_exclusion": 48151,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -261,13 +261,13 @@
         {
           "url": "https://ublockorigin.github.io/uAssets/thirdparties/easyprivacy.txt",
           "format": "adblock",
-          "parsed_block_domains": 43599,
+          "parsed_block_domains": 43603,
           "parsed_allow_rules": 4,
           "unsupported_or_non_domain_rules": 88
         }
       ],
-      "block_domains_before_exclusions": 43599,
-      "block_domains_after_exact_exclusion": 43599,
+      "block_domains_before_exclusions": 43603,
+      "block_domains_after_exact_exclusion": 43603,
       "embedded_allow_rules": 4,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -297,13 +297,13 @@
         {
           "url": "https://malware-filter.gitlab.io/malware-filter/urlhaus-filter-hosts.txt",
           "format": "hosts",
-          "parsed_block_domains": 2452,
+          "parsed_block_domains": 2459,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 0
         }
       ],
-      "block_domains_before_exclusions": 2452,
-      "block_domains_after_exact_exclusion": 2452,
+      "block_domains_before_exclusions": 2459,
+      "block_domains_after_exact_exclusion": 2459,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -333,13 +333,13 @@
         {
           "url": "https://big.oisd.nl/",
           "format": "adblock",
-          "parsed_block_domains": 217458,
+          "parsed_block_domains": 219048,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 0
         }
       ],
-      "block_domains_before_exclusions": 217458,
-      "block_domains_after_exact_exclusion": 217458,
+      "block_domains_before_exclusions": 219048,
+      "block_domains_after_exact_exclusion": 219048,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -369,13 +369,13 @@
         {
           "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.plus.txt",
           "format": "adblock",
-          "parsed_block_domains": 246029,
+          "parsed_block_domains": 248144,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 0
         }
       ],
-      "block_domains_before_exclusions": 246029,
-      "block_domains_after_exact_exclusion": 246029,
+      "block_domains_before_exclusions": 248144,
+      "block_domains_after_exact_exclusion": 248144,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -387,13 +387,13 @@
         {
           "url": "https://easylist.to/easylist/easylist.txt",
           "format": "adblock",
-          "parsed_block_domains": 47989,
+          "parsed_block_domains": 48214,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 67
         }
       ],
-      "block_domains_before_exclusions": 47989,
-      "block_domains_after_exact_exclusion": 47989,
+      "block_domains_before_exclusions": 48214,
+      "block_domains_after_exact_exclusion": 48214,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -430,7 +430,7 @@
         "ublock-ubol-domains",
         "ublock-urlhaus"
       ],
-      "block_domains_after_exact_exclusion": 97698,
+      "block_domains_after_exact_exclusion": 97890,
       "exception_groups": 2,
       "exceptions_preserved_per_source": true,
       "note": "Union of the nine uBlock DNS-compatible feeds; duplicate domains are removed within identical exception scopes. Distinct exception scopes remain separate to prevent one feed exclusion from overriding another feed block."
@@ -551,8 +551,8 @@
       "youtube-spotify-ads"
     ],
     "source_set_count": 6,
-    "block_domain_occurrences_before_deduplication": 3127,
-    "unique_block_domains_after_deduplication": 2544,
+    "block_domain_occurrences_before_deduplication": 3130,
+    "unique_block_domains_after_deduplication": 2547,
     "duplicate_domains_removed_within_identical_exception_scopes": 583,
     "exceptions_preserved_per_source": true,
     "note": "Overlapping domains are deduplicated only when their exception scopes are identical; distinct exception scopes remain separate."
