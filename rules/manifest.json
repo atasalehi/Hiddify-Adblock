@@ -369,13 +369,13 @@
         {
           "url": "https://easylist.to/easylist/easylist.txt",
           "format": "adblock",
-          "parsed_block_domains": 47986,
+          "parsed_block_domains": 47989,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 67
         }
       ],
-      "block_domains_before_exclusions": 47986,
-      "block_domains_after_exact_exclusion": 47986,
+      "block_domains_before_exclusions": 47989,
+      "block_domains_after_exact_exclusion": 47989,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -445,11 +445,82 @@
     "NextDNS definition declares url-shorteners, bin-hostnames, bin-domains and ddns sanitizers. Their exact upstream sanitizer datasets/algorithms are not publicly specified in the definition; this build does not claim full NextDNS parity for those stages."
   ],
   "nextdns_sanitizers": {
-    "iana-tlds": "applied using IANA root-zone TLD list",
-    "url-shorteners": "not replicated; no canonical sanitizer dataset exposed by definition",
-    "bin-hostnames": "not replicated; no canonical sanitizer dataset exposed by definition",
-    "bin-domains": "not replicated; no canonical sanitizer dataset exposed by definition",
-    "ddns": "not replicated; no canonical sanitizer dataset exposed by definition"
+    "iana-tlds": "applied using the live IANA root-zone TLD list",
+    "url-shorteners": "not replicated; the public blocklist definition names the stage but does not specify its authoritative data snapshot, matching semantics, or version",
+    "bin-hostnames": "not replicated; the public blocklist definition names the stage but does not specify its authoritative data snapshot, matching semantics, or version",
+    "bin-domains": "not replicated; the public blocklist definition names the stage but does not specify its authoritative data snapshot, matching semantics, or version",
+    "ddns": "not replicated; the public blocklist definition names the stage but does not specify its authoritative data snapshot, matching semantics, or version"
+  },
+  "nextdns_definition": {
+    "url": "https://raw.githubusercontent.com/nextdns/blocklists/main/blocklists/nextdns-recommended.json",
+    "source_count": 3,
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts",
+        "format": "hosts"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/jdlingyu/ad-wars/master/hosts",
+        "format": "hosts"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/tiuxo/hosts/master/ads",
+        "format": "hosts"
+      }
+    ],
+    "official_exclusion_count": 33,
+    "official_exclusions": [
+      "ae01.alicdn.com",
+      "api-2-0.spot.im",
+      "app.link",
+      "browser.pipe.aria.microsoft.com",
+      "buy.tinypass.com",
+      "cdn.optimizely.com",
+      "cdn.tinypass.com",
+      "click.discord.com",
+      "click.pstmrk.it",
+      "cloud.answerhub.com",
+      "concierge.analytics.console.aws.a2z.com",
+      "dxp.optimizely.com",
+      "geo2.adobe.com",
+      "get3.adobe.com",
+      "gov",
+      "h-tsb.online-metrix.net",
+      "id.tinypass.com",
+      "inc.com",
+      "jnn-pa.googleapis.com",
+      "klclick.com",
+      "klclick1.com",
+      "lenta.ru",
+      "mobile.pipe.aria.microsoft.com",
+      "piano.io",
+      "s.youtube.com",
+      "settings-win.data.microsoft.com",
+      "smartsheet.com",
+      "teslarati-com-edge.ntv.io",
+      "thirdparty.bnc.lt",
+      "trinity-player.thetimmedia.site",
+      "v10.events.data.microsoft.com",
+      "whoami.akamai.net",
+      "wl.spotify.com"
+    ],
+    "official_sanitizers": [
+      "iana-tlds",
+      "url-shorteners",
+      "bin-hostnames",
+      "bin-domains",
+      "ddns"
+    ],
+    "implemented_sanitizers": [
+      "iana-tlds"
+    ],
+    "not_replicated_sanitizers": [
+      "url-shorteners",
+      "bin-hostnames",
+      "bin-domains",
+      "ddns"
+    ],
+    "parity": "partial; source feeds and official exclusions are imported, but not all upstream sanitizers are reproduced"
   },
   "mobile_output": {
     "file": "mobile-adblock.srs",
