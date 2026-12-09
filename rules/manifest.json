@@ -292,6 +292,24 @@
       "unsupported_or_non_domain_rules": 0,
       "exceptions_embedded_in_same_rule_set": 0
     },
+    "ublock-ubol-domains": {
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/ubol-filters.txt",
+          "format": "ubol-domain-only",
+          "parsed_block_domains": 13,
+          "parsed_allow_rules": 0,
+          "unsupported_or_non_domain_rules": 116
+        }
+      ],
+      "block_domains_before_exclusions": 13,
+      "block_domains_after_exact_exclusion": 13,
+      "embedded_allow_rules": 0,
+      "official_metadata_exclusions": 0,
+      "iana_tld_removed": 0,
+      "unsupported_or_non_domain_rules": 116,
+      "exceptions_embedded_in_same_rule_set": 0
+    },
     "oisd": {
       "sources": [
         {
@@ -351,13 +369,13 @@
         {
           "url": "https://easylist.to/easylist/easylist.txt",
           "format": "adblock",
-          "parsed_block_domains": 47977,
+          "parsed_block_domains": 47986,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 67
         }
       ],
-      "block_domains_before_exclusions": 47977,
-      "block_domains_after_exact_exclusion": 47977,
+      "block_domains_before_exclusions": 47986,
+      "block_domains_after_exact_exclusion": 47986,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -391,12 +409,13 @@
         "ublock-filters-privacy",
         "ublock-peter-lowe",
         "ublock-quick-fixes",
+        "ublock-ubol-domains",
         "ublock-urlhaus"
       ],
-      "block_domains_after_exact_exclusion": 97688,
+      "block_domains_after_exact_exclusion": 97698,
       "exception_groups": 2,
       "exceptions_preserved_per_source": true,
-      "note": "Union of the eight uBlock DNS-compatible feeds; duplicate domains are removed within identical exception scopes. Distinct exception scopes remain separate to prevent one feed exclusion from overriding another feed block."
+      "note": "Union of the nine uBlock DNS-compatible feeds; duplicate domains are removed within identical exception scopes. Distinct exception scopes remain separate to prevent one feed exclusion from overriding another feed block."
     }
   },
   "special_integrations": {
@@ -405,7 +424,7 @@
       "srs_supported": false,
       "status": "documented_not_convertible_to_standalone_srs",
       "delivery": "Enable the native feature in the user's NextDNS profile; it is not a public domain feed.",
-      "conversion_strategy": "Do not synthesize domains or compile a guessed SRS. If this capability is required, use the same NextDNS profile as the active DNS provider and enable its native YouTube feature. This is separate from the eight local Hiddify SRS lists.",
+      "conversion_strategy": "Do not synthesize domains or compile a guessed SRS. If this capability is required, use the same NextDNS profile as the active DNS provider and enable its native YouTube feature. This is separate from the nine local Hiddify SRS lists.",
       "source": "https://www.reddit.com/r/nextdns/comments/1xn0hce/youtube_ad_blocking_beta/"
     },
     "nextdns-reddit-ad-blocking": {
@@ -413,7 +432,7 @@
       "srs_supported": false,
       "status": "documented_not_convertible_to_standalone_srs",
       "delivery": "Enable the native feature in the user's NextDNS profile; it is not a public domain feed.",
-      "conversion_strategy": "Do not synthesize domains or compile a guessed SRS. If this capability is required, use the same NextDNS profile as the active DNS provider and enable its native Reddit feature. This is separate from the eight local Hiddify SRS lists.",
+      "conversion_strategy": "Do not synthesize domains or compile a guessed SRS. If this capability is required, use the same NextDNS profile as the active DNS provider and enable its native Reddit feature. This is separate from the nine local Hiddify SRS lists.",
       "source": "https://www.reddit.com/r/nextdns/comments/1xpcc3b/reddit_ad_blocking_beta/"
     }
   },
@@ -458,9 +477,10 @@
       "ublock-filters-privacy",
       "ublock-peter-lowe",
       "ublock-quick-fixes",
+      "ublock-ubol-domains",
       "ublock-urlhaus"
     ],
     "exceptions_preserved_per_source": true,
-    "note": "One combined SRS for the eight DNS-compatible uBlock feeds."
+    "note": "One combined SRS for the nine DNS-compatible uBlock feeds."
   }
 }
