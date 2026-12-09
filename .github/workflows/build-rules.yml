@@ -60,6 +60,10 @@ jobs:
 
           manifest = json.loads(Path("rules/manifest.json").read_text(encoding="utf-8"))
           mobile = manifest["mobile_output"]
+          ublock = manifest["ublock_output"]
+          assert ublock["file"] == "ublock-complete.srs"
+          assert len(ublock["source_sets"]) == 9
+          assert "ublock-ubol-domains" in ublock["source_sets"]
           assert mobile["file"] == "mobile-adblock.srs"
           assert mobile["source_set_count"] == len(mobile["source_sets"]) == 5
           assert mobile["unique_block_domains_after_deduplication"] <= mobile["block_domain_occurrences_before_deduplication"]
@@ -89,7 +93,7 @@ jobs:
           test -s rules/mobile-adblock.json
           sing-box rule-set compile rules/mobile-adblock.json -o rules/mobile-adblock.srs
 
-          # Compile all eight DNS-compatible uBlock feeds through one aggregate.
+          # Compile all nine DNS-compatible uBlock feeds through one aggregate.
           test -s rules/ublock-complete.json
           sing-box rule-set compile rules/ublock-complete.json -o rules/ublock-complete.srs
 

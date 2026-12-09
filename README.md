@@ -4,7 +4,7 @@ Generated sing-box binary rule sets (.srs) for Hiddify.
 
 ## Current scope
 
-The build publishes three kinds of outputs: one combined mobile SRS containing only the mobile/app-specific rules built for this project; one combined uBlock SRS containing the eight DNS-compatible uBlock feeds; and separate SRS files for every other list. Source JSON files and `rules/manifest.json` remain available for audit. The two NextDNS-only integrations remain documented in `rules/manifest.json`, not fabricated as SRS files:
+The build publishes three kinds of outputs: one combined mobile SRS containing only the mobile/app-specific rules built for this project; one combined uBlock SRS containing the nine DNS-compatible uBlock feeds; and separate SRS files for every other list. Source JSON files and `rules/manifest.json` remain available for audit. The two NextDNS-only integrations remain documented in `rules/manifest.json`, not fabricated as SRS files:
 
 1. NextDNS Ads & Trackers (based on the public NextDNS Recommended definition)
 2. OISD
@@ -21,7 +21,7 @@ The NextDNS YouTube and Reddit ad-blocking features are provider-side traffic-ro
 
 ### Added uBlock Origin default feeds
 
-The build additionally compiles these feeds from the upstream URLs listed in the official `gorhill/uBlock` `platform/mv3/rulesets.json`: uBlock filters – Ads, Privacy, Quick fixes, Badware risks, EasyList, EasyPrivacy, Peter Lowe's Ads and tracking server list, and URLhaus. The `Unbreak` list is intentionally not emitted as a blocking SRS: it is a compatibility/exception list, not a DNS blocklist. The single generated `ublock-complete.srs` combines the eight DNS-compatible uBlock feeds. Duplicate domains are removed within identical exception scopes; different feeds’ exceptions remain scoped separately so an exception in one feed cannot accidentally unblock a domain blocked by another feed. uBlock's cosmetic selectors, scriptlets, request URL/path filters, and other browser-only behavior cannot be reproduced by a DNS rule set. The generated SRS files therefore provide a DNS-domain subset, not full uBlock Origin parity.
+The build additionally compiles these feeds from the upstream URLs listed in the official `gorhill/uBlock` `platform/mv3/rulesets.json`: uBlock filters – Ads, Privacy, Quick fixes, Badware risks, EasyList, EasyPrivacy, Peter Lowe's Ads and tracking server list, and URLhaus, plus the strictly DNS-wide host-block subset extracted from `ubol-filters.txt`. Only unscoped `||domain^` rules and their `$all` equivalents are kept; URL-, resource-, script-, document-, and site-scoped rules, cosmetic selectors, scriptlets, and exceptions are skipped because their semantics cannot be preserved by DNS. The `Unbreak` list is intentionally not emitted as a blocking SRS: it is a compatibility/exception list, not a DNS blocklist. The single generated `ublock-complete.srs` combines the nine DNS-compatible uBlock feeds. Duplicate domains are removed within identical exception scopes; different feeds’ exceptions remain scoped separately so an exception in one feed cannot accidentally unblock a domain blocked by another feed. uBlock's cosmetic selectors, scriptlets, request URL/path filters, and other browser-only behavior cannot be reproduced by a DNS rule set. The generated SRS files therefore provide a DNS-domain subset, not full uBlock Origin parity.
 
 ## Exception handling
 
@@ -33,13 +33,15 @@ The build additionally compiles these feeds from the upstream URLs listed in the
 
 The *.gov exclusion is preserved as the suffix gov; single-label public-suffix exclusions are validated separately from ordinary hostnames.
 
+Important: an exception is local to the SRS that contains it. If another separately enabled SRS blocks the same domain, an exception in this SRS does not globally override that other list. There is deliberately no universal allow-list because it could weaken unrelated protections; diagnose conflicts in Hiddify logs and disable or adjust the specific conflicting list.
+
 ## Parser and conversion scope
 
 ABP-style sources are processed by the official AdGuard Hostlist Compiler, not by a hand-written regular expression parser. Only validated domain-based rules that can be represented as sing-box domain_suffix rules are emitted.
 
 Cosmetic selectors, scriptlets, URL-path rules, regex rules, IP rules, and other non-domain constructs cannot be represented faithfully as domain_suffix rules. Their skipped counts are recorded in rules/manifest.json.
 
-The NextDNS Recommended definition lists five sanitizers: iana-tlds, url-shorteners, bin-hostnames, bin-domains, and ddns. This project applies IANA TLD validation. The public definition does not provide the canonical datasets/algorithms for the other four stages, so the manifest explicitly marks them as not replicated. Therefore this is a source-based approximation, not a byte-for-byte or behaviorally identical NextDNS service implementation.
+The NextDNS Recommended definition lists five sanitizers: iana-tlds, url-shorteners, bin-hostnames, bin-domains, and ddns. This project applies IANA TLD validation. The public definition does not provide the canonical datasets/algorithms for the other four stages, so the manifest explicitly marks them as not replicated. We do not substitute guessed domain lists or generic heuristics for these stages: doing so could silently remove legitimate domains or diverge from NextDNS. Therefore this is a source-based approximation, not a byte-for-byte or behaviorally identical NextDNS service implementation.
 
 ## Build and validation
 
@@ -50,7 +52,7 @@ GitHub Actions:
 - Uses Node.js 24 and the AdGuard Hostlist Compiler.
 - Runs parser regression tests.
 - Fetches the upstream definitions and feeds.
-- Generates source-specific sing-box JSON rule sets, then creates `mobile-adblock.json` from only the five mobile-specific sources and `ublock-complete.json` from the eight uBlock feeds, preserving each source's exception scope.
+- Generates source-specific sing-box JSON rule sets, then creates `mobile-adblock.json` from only the five mobile-specific sources and `ublock-complete.json` from the nine uBlock feeds, preserving each source's exception scope.
 - Compiles `mobile-adblock.srs` and `ublock-complete.srs`, plus one independent SRS for each remaining list; validates every SRS with sing-box 1.14.8.
 - Fails unless the expected nine SRS files pass validation; the two NextDNS-native features are explicitly recorded as native-only integrations.
 - Checks out the latest branch head under serialized concurrency and pushes generated changes without rebasing stale binary artifacts.

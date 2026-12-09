@@ -5,6 +5,7 @@ from build_rules import (
     build_rule,
     matches_exception,
     normalize_exception,
+    parse_ubol_dns_wide_rules,
     valid_domain,
 )
 
@@ -46,6 +47,19 @@ class ExceptionTests(unittest.TestCase):
     def test_no_exception_uses_simple_rule(self):
         payload = build_rule({"ads.example.com"}, set())
         self.assertEqual(payload["rules"], [{"domain_suffix": ["ads.example.com"]}])
+
+    def test_ubol_parser_keeps_only_dns_wide_domain_blocks(self):
+        source = """
+||example.com^
+||all.example^$all
+||script.example^$script
+@@||allowed.example^
+example.com##.ad
+"""
+        blocked, allowed, skipped = parse_ubol_dns_wide_rules(source, "test")
+        self.assertEqual(blocked, {"example.com", "all.example"})
+        self.assertEqual(allowed, set())
+        self.assertEqual(skipped, 3)
 
 
 if __name__ == "__main__":

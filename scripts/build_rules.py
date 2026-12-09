@@ -43,6 +43,8 @@ STATIC_SOURCES = {
     "ublock-easyprivacy": [("https://ublockorigin.github.io/uAssets/thirdparties/easyprivacy.txt", "adblock")],
     "ublock-peter-lowe": [("https://pgl.yoyo.org/adservers/serverlist.php?hostformat=hosts&showintro=1&mimetype=plaintext", "hosts")],
     "ublock-urlhaus": [("https://malware-filter.gitlab.io/malware-filter/urlhaus-filter-hosts.txt", "hosts")],
+    # Strictly DNS-wide uBO Lite host blocks only; scoped/cosmetic/script rules are excluded.
+    "ublock-ubol-domains": [("https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/ubol-filters.txt", "ubol-domain-only")],
     "oisd": [("https://big.oisd.nl/", "adblock")],
     "goodbye-ads": [("https://raw.githubusercontent.com/jerryn70/GoodbyeAds/master/Hosts/GoodbyeAds.txt", "hosts")],
     "hagezi-multi-pro-plus-plus": [("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.plus.txt", "adblock")],
@@ -124,13 +126,40 @@ def compile_adblock(text, label, input_type="adblock"):
     return blocked, allowed, skipped
 
 
+UBOL_DNS_WIDE_RULE = re.compile(r"^\|\|(?P<domain>[a-z0-9.-]+)\^(?:\$all)?$", re.I)
+
+
+def parse_ubol_dns_wide_rules(text, label):
+    """Keep only unscoped host blocks whose meaning survives DNS conversion."""
+    blocked, skipped = set(), 0
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith(("!", "#")):
+            continue
+        match = UBOL_DNS_WIDE_RULE.fullmatch(line)
+        if not match:
+            skipped += 1
+            continue
+        domain = match.group("domain").lower().rstrip(".")
+        if valid_domain(domain):
+            blocked.add(domain)
+        else:
+            skipped += 1
+    if not blocked:
+        raise RuntimeError(f"{label}: no DNS-wide uBOL host rules found")
+    return blocked, set(), skipped
+
+
 def compile_sources(sources, name):
     blocked, allowed, skipped = set(), set(), 0
     source_records = []
     for url, fmt in sources:
         raw = get(url)
-        compiler_type = "hosts" if fmt == "hosts" else "adblock"
-        b, a, s = compile_adblock(raw, name, input_type=compiler_type)
+        if fmt == "ubol-domain-only":
+            b, a, s = parse_ubol_dns_wide_rules(raw, name)
+        else:
+            compiler_type = "hosts" if fmt == "hosts" else "adblock"
+            b, a, s = compile_adblock(raw, name, input_type=compiler_type)
         if len(b) < 1:
             raise RuntimeError(f"Feed produced no DNS block rules: {name}: {url}")
         blocked.update(b)
@@ -187,7 +216,7 @@ def main():
                 "srs_supported": False,
                 "status": "documented_not_convertible_to_standalone_srs",
                 "delivery": "Enable the native feature in the user's NextDNS profile; it is not a public domain feed.",
-                "conversion_strategy": "Do not synthesize domains or compile a guessed SRS. If this capability is required, use the same NextDNS profile as the active DNS provider and enable its native YouTube feature. This is separate from the eight local Hiddify SRS lists.",
+                "conversion_strategy": "Do not synthesize domains or compile a guessed SRS. If this capability is required, use the same NextDNS profile as the active DNS provider and enable its native YouTube feature. This is separate from the nine local Hiddify SRS lists.",
                 "source": "https://www.reddit.com/r/nextdns/comments/1xn0hce/youtube_ad_blocking_beta/"
             },
             "nextdns-reddit-ad-blocking": {
@@ -195,7 +224,7 @@ def main():
                 "srs_supported": False,
                 "status": "documented_not_convertible_to_standalone_srs",
                 "delivery": "Enable the native feature in the user's NextDNS profile; it is not a public domain feed.",
-                "conversion_strategy": "Do not synthesize domains or compile a guessed SRS. If this capability is required, use the same NextDNS profile as the active DNS provider and enable its native Reddit feature. This is separate from the eight local Hiddify SRS lists.",
+                "conversion_strategy": "Do not synthesize domains or compile a guessed SRS. If this capability is required, use the same NextDNS profile as the active DNS provider and enable its native Reddit feature. This is separate from the nine local Hiddify SRS lists.",
                 "source": "https://www.reddit.com/r/nextdns/comments/1xpcc3b/reddit_ad_blocking_beta/"
             }
         },
@@ -300,7 +329,7 @@ def main():
         "block_domains_after_exact_exclusion": sum(len(domains) for domains in ublock_aggregate_groups.values()),
         "exception_groups": len(ublock_aggregate_groups),
         "exceptions_preserved_per_source": True,
-        "note": "Union of the eight uBlock DNS-compatible feeds; duplicate domains are removed within identical exception scopes. Distinct exception scopes remain separate to prevent one feed exclusion from overriding another feed block.",
+        "note": "Union of the nine uBlock DNS-compatible feeds; duplicate domains are removed within identical exception scopes. Distinct exception scopes remain separate to prevent one feed exclusion from overriding another feed block.",
     }
 
     # The mobile-specific sources are published together as one SRS.
@@ -370,7 +399,7 @@ def main():
         "file": "ublock-complete.srs",
         "source_sets": sorted(name for name in STATIC_SOURCES if name.startswith("ublock-")),
         "exceptions_preserved_per_source": True,
-        "note": "One combined SRS for the eight DNS-compatible uBlock feeds."
+        "note": "One combined SRS for the nine DNS-compatible uBlock feeds."
     }
 
     # The former all-in-one output is intentionally retired.
