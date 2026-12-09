@@ -43,6 +43,8 @@ The NextDNS Recommended definition lists five sanitizers: iana-tlds, url-shorten
 
 ## Build and validation
 
+The mobile aggregate records source-set count, pre-deduplication domain occurrences, unique domains, and the number of duplicate domains removed within identical exception scopes. CI checks that these counts reconcile and that no X source URL depends on the retired feature branch.
+
 GitHub Actions:
 
 - Uses Node.js 24 and the AdGuard Hostlist Compiler.
