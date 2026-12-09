@@ -38,13 +38,13 @@
         {
           "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
           "format": "abp",
-          "parsed_block_domains": 201564,
+          "parsed_block_domains": 201593,
           "parsed_allow_rules": 11,
           "unsupported_or_non_domain_rules": 882
         }
       ],
-      "block_domains_before_exclusions": 201564,
-      "block_domains_after_exact_exclusion": 201539,
+      "block_domains_before_exclusions": 201593,
+      "block_domains_after_exact_exclusion": 201568,
       "embedded_allow_rules": 11,
       "official_metadata_exclusions": 25,
       "iana_tld_removed": 0,
@@ -286,13 +286,13 @@
         {
           "url": "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=hosts&showintro=1&mimetype=plaintext",
           "format": "hosts",
-          "parsed_block_domains": 3563,
+          "parsed_block_domains": 3564,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 1
         }
       ],
-      "block_domains_before_exclusions": 3563,
-      "block_domains_after_exact_exclusion": 3563,
+      "block_domains_before_exclusions": 3564,
+      "block_domains_after_exact_exclusion": 3564,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -340,13 +340,13 @@
         {
           "url": "https://big.oisd.nl/",
           "format": "adblock",
-          "parsed_block_domains": 219048,
+          "parsed_block_domains": 219046,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 0
         }
       ],
-      "block_domains_before_exclusions": 219048,
-      "block_domains_after_exact_exclusion": 219048,
+      "block_domains_before_exclusions": 219046,
+      "block_domains_after_exact_exclusion": 219046,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -394,13 +394,13 @@
         {
           "url": "https://easylist.to/easylist/easylist.txt",
           "format": "adblock",
-          "parsed_block_domains": 48215,
+          "parsed_block_domains": 48248,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 67
         }
       ],
-      "block_domains_before_exclusions": 48215,
-      "block_domains_after_exact_exclusion": 48215,
+      "block_domains_before_exclusions": 48248,
+      "block_domains_after_exact_exclusion": 48248,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -437,7 +437,7 @@
         "ublock-ubol-domains",
         "ublock-urlhaus"
       ],
-      "block_domains_after_exact_exclusion": 97890,
+      "block_domains_after_exact_exclusion": 97891,
       "exception_groups": 2,
       "exceptions_preserved_per_source": true,
       "note": "Union of the nine uBlock DNS-compatible feeds; duplicate domains are removed within identical exception scopes. Distinct exception scopes remain separate to prevent one feed exclusion from overriding another feed block."
