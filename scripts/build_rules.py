@@ -352,7 +352,7 @@ def main():
     if not mobile_rules:
         raise RuntimeError("Mobile aggregate contains no rules")
     (OUT / "mobile-adblock.json").write_text(
-        json.dumps({"version": 3, "rules": mobile_rules}, separators=(",", ":")) + "\\n",
+        json.dumps({"version": 3, "rules": mobile_rules}, separators=(",", ":")) + "\n",
         encoding="utf-8",
     )
     manifest["mobile_output"] = {
