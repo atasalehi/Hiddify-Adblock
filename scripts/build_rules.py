@@ -170,7 +170,7 @@ def parse_adguard_mobile_exact_rules(text, label):
             skip_next_rule = False
             skipped += 1
             continue
-        match = re.fullmatch(r"\\|\\|(?P<domain>[a-z0-9.-]+)\\^", line, re.I)
+        match = re.fullmatch(r"\|\|(?P<domain>[a-z0-9.-]+)\^", line, re.I)
         if not match:
             skipped += 1
             continue
