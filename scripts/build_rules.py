@@ -28,6 +28,8 @@ STATIC_SOURCES = {
     "youtube-spotify-ads": [("https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/main/sources/youtube-spotify-ads.txt", "adblock")],
     # HaGeZi native tracker list; this is tracking protection, not guaranteed ad removal.
     "tiktok-tracker": [("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.tiktok.txt", "adblock")],
+    # Official AdGuard mobile spyware section; parser keeps only unscoped exact host rules.
+    "adguard-mobile-spyware": [("https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/mobile.txt", "adguard-mobile-exact")],
     # AdGuard SpywareFilter mobile section lists plain X ad API domain rules without $app scope; SRS remains global.
     "x-ads-trackers": [("https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/main/sources/x-ads-trackers.txt", "adblock")],
     "social-app-trackers": [
@@ -150,6 +152,38 @@ def parse_ubol_dns_wide_rules(text, label):
     return blocked, set(), skipped
 
 
+def parse_adguard_mobile_exact_rules(text, label):
+    """Keep only exact, global host rules; never erase app/platform/path scope."""
+    blocked, skipped = set(), 0
+    skip_next_rule = False
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        if line.startswith("!+"):
+            # AdGuard platform directives apply to the following rule.
+            skip_next_rule = True
+            continue
+        if line.startswith(("!", "#")):
+            continue
+        if skip_next_rule:
+            skip_next_rule = False
+            skipped += 1
+            continue
+        match = re.fullmatch(r"\\|\\|(?P<domain>[a-z0-9.-]+)\\^", line, re.I)
+        if not match:
+            skipped += 1
+            continue
+        domain = match.group("domain").lower().rstrip(".")
+        if valid_domain(domain):
+            blocked.add(domain)
+        else:
+            skipped += 1
+    if not blocked:
+        raise RuntimeError(f"{label}: no unscoped exact host rules found")
+    return blocked, set(), skipped
+
+
 def compile_sources(sources, name):
     blocked, allowed, skipped = set(), set(), 0
     source_records = []
@@ -157,6 +191,8 @@ def compile_sources(sources, name):
         raw = get(url)
         if fmt == "ubol-domain-only":
             b, a, s = parse_ubol_dns_wide_rules(raw, name)
+        elif fmt == "adguard-mobile-exact":
+            b, a, s = parse_adguard_mobile_exact_rules(raw, name)
         else:
             compiler_type = "hosts" if fmt == "hosts" else "adblock"
             b, a, s = compile_adblock(raw, name, input_type=compiler_type)
@@ -354,6 +390,7 @@ def main():
     # without allowing an exception from one feed to weaken another feed.
     mobile_names = [
         "adguard-mobile-ads",
+        "adguard-mobile-spyware",
         "social-app-trackers",
         "tiktok-tracker",
         "x-ads-trackers",
