@@ -6,6 +6,7 @@ from build_rules import (
     matches_exception,
     normalize_exception,
     parse_ubol_dns_wide_rules,
+    parse_adguard_mobile_exact_rules,
     valid_domain,
 )
 
@@ -60,6 +61,21 @@ example.com##.ad
         self.assertEqual(blocked, {"example.com", "all.example"})
         self.assertEqual(allowed, set())
         self.assertEqual(skipped, 3)
+
+    def test_adguard_mobile_parser_drops_scoped_and_non_exact_rules(self):
+        source = """
+||global.example^
+||app-only.example^$app=com.example.app
+!+ PLATFORM(ios, android)
+||platform-only.example^
+||wild.*.example^
+||path.example/ads
+||third-party.example^$third-party
+"""
+        blocked, allowed, skipped = parse_adguard_mobile_exact_rules(source, "test")
+        self.assertEqual(blocked, {"global.example"})
+        self.assertEqual(allowed, set())
+        self.assertEqual(skipped, 5)
 
 
 if __name__ == "__main__":
