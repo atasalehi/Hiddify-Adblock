@@ -59,10 +59,17 @@
           "parsed_block_domains": 893,
           "parsed_allow_rules": 1,
           "unsupported_or_non_domain_rules": 59
+        },
+        {
+          "url": "https://raw.githubusercontent.com/AdAway/adaway.github.io/master/hosts.txt",
+          "format": "hosts",
+          "parsed_block_domains": 4267,
+          "parsed_allow_rules": 0,
+          "unsupported_or_non_domain_rules": 0
         }
       ],
-      "block_domains_before_exclusions": 893,
-      "block_domains_after_exact_exclusion": 893,
+      "block_domains_before_exclusions": 4948,
+      "block_domains_after_exact_exclusion": 4948,
       "embedded_allow_rules": 1,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -387,13 +394,13 @@
         {
           "url": "https://easylist.to/easylist/easylist.txt",
           "format": "adblock",
-          "parsed_block_domains": 48214,
+          "parsed_block_domains": 48215,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 67
         }
       ],
-      "block_domains_before_exclusions": 48214,
-      "block_domains_after_exact_exclusion": 48214,
+      "block_domains_before_exclusions": 48215,
+      "block_domains_after_exact_exclusion": 48215,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -551,8 +558,8 @@
       "youtube-spotify-ads"
     ],
     "source_set_count": 6,
-    "block_domain_occurrences_before_deduplication": 3130,
-    "unique_block_domains_after_deduplication": 2547,
+    "block_domain_occurrences_before_deduplication": 7185,
+    "unique_block_domains_after_deduplication": 6602,
     "duplicate_domains_removed_within_identical_exception_scopes": 583,
     "exceptions_preserved_per_source": true,
     "note": "Overlapping domains are deduplicated only when their exception scopes are identical; distinct exception scopes remain separate."
