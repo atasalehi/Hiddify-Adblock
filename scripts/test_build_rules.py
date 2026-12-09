@@ -11,6 +11,23 @@ from build_rules import (
 )
 
 
+class ABPModifierSafetyTests(unittest.TestCase):
+    def test_only_unscoped_or_all_modifier_domain_rules_are_dns_safe(self):
+        from build_rules import BLOCK_RULE, EXCEPTION_RULE
+
+        self.assertIsNotNone(BLOCK_RULE.fullmatch("||ads.example.com^"))
+        self.assertIsNotNone(BLOCK_RULE.fullmatch("||ads.example.com^$all"))
+        self.assertIsNone(BLOCK_RULE.fullmatch("||ads.example.com^$app=com.example.app"))
+        self.assertIsNone(BLOCK_RULE.fullmatch("||ads.example.com^$third-party"))
+        self.assertIsNone(BLOCK_RULE.fullmatch("||ads.example.com^$domain=example.com"))
+        self.assertIsNone(BLOCK_RULE.fullmatch("||ads.example.com^$important"))
+
+        self.assertIsNotNone(EXCEPTION_RULE.fullmatch("@@||allowed.example^"))
+        self.assertIsNotNone(EXCEPTION_RULE.fullmatch("@@||allowed.example^$all"))
+        self.assertIsNone(EXCEPTION_RULE.fullmatch("@@||allowed.example^$document"))
+        self.assertIsNone(EXCEPTION_RULE.fullmatch("@@||allowed.example^$domain=example.com"))
+
+
 class ExceptionTests(unittest.TestCase):
     def test_wildcard_public_suffix_is_preserved(self):
         self.assertEqual(normalize_exception("*.gov"), "gov")
