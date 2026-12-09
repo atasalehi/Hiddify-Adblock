@@ -105,6 +105,24 @@
       "unsupported_or_non_domain_rules": 0,
       "exceptions_embedded_in_same_rule_set": 0
     },
+    "adguard-mobile-spyware": {
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/mobile.txt",
+          "format": "adguard-mobile-exact",
+          "parsed_block_domains": 1118,
+          "parsed_allow_rules": 0,
+          "unsupported_or_non_domain_rules": 213
+        }
+      ],
+      "block_domains_before_exclusions": 1118,
+      "block_domains_after_exact_exclusion": 1118,
+      "embedded_allow_rules": 0,
+      "official_metadata_exclusions": 0,
+      "iana_tld_removed": 0,
+      "unsupported_or_non_domain_rules": 213,
+      "exceptions_embedded_in_same_rule_set": 0
+    },
     "x-ads-trackers": {
       "sources": [
         {
@@ -526,15 +544,16 @@
     "file": "mobile-adblock.srs",
     "source_sets": [
       "adguard-mobile-ads",
+      "adguard-mobile-spyware",
       "social-app-trackers",
       "tiktok-tracker",
       "x-ads-trackers",
       "youtube-spotify-ads"
     ],
-    "source_set_count": 5,
-    "block_domain_occurrences_before_deduplication": 2009,
-    "unique_block_domains_after_deduplication": 1460,
-    "duplicate_domains_removed_within_identical_exception_scopes": 549,
+    "source_set_count": 6,
+    "block_domain_occurrences_before_deduplication": 3127,
+    "unique_block_domains_after_deduplication": 2544,
+    "duplicate_domains_removed_within_identical_exception_scopes": 583,
     "exceptions_preserved_per_source": true,
     "note": "Overlapping domains are deduplicated only when their exception scopes are identical; distinct exception scopes remain separate."
   },
