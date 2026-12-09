@@ -37,7 +37,7 @@ Important: an exception is local to the SRS that contains it. If another separat
 
 ## Parser and conversion scope
 
-ABP-style sources are processed by the official AdGuard Hostlist Compiler, not by a hand-written regular expression parser. Only validated domain-based rules that can be represented as sing-box domain_suffix rules are emitted.
+ABP-style sources are processed by the official AdGuard Hostlist Compiler, not by a hand-written regular expression parser. Only validated, unscoped domain rules (plus the DNS-safe `$all` form) that can be represented as sing-box domain_suffix rules are emitted. App-, source-domain-, request-type-, priority-, and other modifier-scoped rules are skipped rather than silently widened into global DNS blocks.
 
 Cosmetic selectors, scriptlets, URL-path rules, regex rules, IP rules, and other non-domain constructs cannot be represented faithfully as domain_suffix rules. Their skipped counts are recorded in rules/manifest.json.
 
