@@ -54,8 +54,10 @@ STATIC_SOURCES = {
     "shadowwhisperer-tracking": [("https://adguardteam.github.io/HostlistsRegistry/assets/filter_69.txt", "adblock")],
 }
 DOMAIN = re.compile(r"^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{2,59})$", re.I)
-EXCEPTION_RULE = re.compile(r"^@@\|\|(?P<domain>(?:\*\.)?[a-z0-9.-]+)\^(?:\$.*)?$", re.I)
-BLOCK_RULE = re.compile(r"^\|\|(?P<domain>(?:\*\.)?[a-z0-9.-]+)\^(?:\$.*)?$", re.I)
+# DNS SRS cannot preserve request-, app-, source-domain-, or priority-scoped
+# modifiers. Accept only unmodified host rules and the DNS-safe $all modifier.
+EXCEPTION_RULE = re.compile(r"^@@\|\|(?P<domain>(?:\*\.)?[a-z0-9.-]+)\^(?:\$all)?$", re.I)
+BLOCK_RULE = re.compile(r"^\|\|(?P<domain>(?:\*\.)?[a-z0-9.-]+)\^(?:\$all)?$", re.I)
 
 
 def get(url):
