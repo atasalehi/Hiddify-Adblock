@@ -351,13 +351,13 @@
         {
           "url": "https://easylist.to/easylist/easylist.txt",
           "format": "adblock",
-          "parsed_block_domains": 47975,
+          "parsed_block_domains": 47977,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 67
         }
       ],
-      "block_domains_before_exclusions": 47975,
-      "block_domains_after_exact_exclusion": 47975,
+      "block_domains_before_exclusions": 47977,
+      "block_domains_after_exact_exclusion": 47977,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
