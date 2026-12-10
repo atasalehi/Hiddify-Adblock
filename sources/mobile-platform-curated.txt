@@ -3,23 +3,23 @@
 # Perflyst source: https://github.com/Perflyst/PiHoleBlocklist/blob/master/android-tracking.txt
 # iOS source: https://github.com/BlackJack8/iOSAdblockList
 # These are global DNS blocks, not app-scoped rules. Some ad/measurement SDK features may be affected.
-ads.twitter.com
-app-measurement.com
-events.appsflyer.com
-stats.appsflyer.com
-t.appsflyer.com
-ws.tapjoyads.com
-ads.api.vungle.com
-adlog.flurry.com
-wd.adcolony.com
-events3.adcolony.com
-events3alt.adcolony.com
-ads.mopub.com
-app.adjust.com
-www.googleadservices.com
-googleads.g.doubleclick.net
-securepubads.g.doubleclick.net
-ad.doubleclick.net
-app-analytics.snapchat.com
-adserver.snapads.com
-iadsdk.apple.com
+0.0.0.0 ads.twitter.com
+0.0.0.0 app-measurement.com
+0.0.0.0 events.appsflyer.com
+0.0.0.0 stats.appsflyer.com
+0.0.0.0 t.appsflyer.com
+0.0.0.0 ws.tapjoyads.com
+0.0.0.0 ads.api.vungle.com
+0.0.0.0 adlog.flurry.com
+0.0.0.0 wd.adcolony.com
+0.0.0.0 events3.adcolony.com
+0.0.0.0 events3alt.adcolony.com
+0.0.0.0 ads.mopub.com
+0.0.0.0 app.adjust.com
+0.0.0.0 www.googleadservices.com
+0.0.0.0 googleads.g.doubleclick.net
+0.0.0.0 securepubads.g.doubleclick.net
+0.0.0.0 ad.doubleclick.net
+0.0.0.0 app-analytics.snapchat.com
+0.0.0.0 adserver.snapads.com
+0.0.0.0 iadsdk.apple.com
