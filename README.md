@@ -52,7 +52,7 @@ GitHub Actions:
 - Uses Node.js 24 and the AdGuard Hostlist Compiler.
 - Runs parser regression tests.
 - Fetches the upstream definitions and feeds.
-- Generates source-specific sing-box JSON rule sets, then creates `mobile-adblock.json` from only the six mobile-specific sources and `ublock-complete.json` from the nine uBlock feeds, preserving each source's exception scope.
+- Generates source-specific sing-box JSON rule sets, then creates `mobile-adblock.json` from only the nine mobile-specific sources and `ublock-complete.json` from the nine uBlock feeds, preserving each source's exception scope.
 - Compiles `mobile-adblock.srs` and `ublock-complete.srs`, plus one independent SRS for each remaining list; validates every SRS with sing-box 1.14.8.
 - Fails unless the expected nine SRS files pass validation; the two NextDNS-native features are explicitly recorded as native-only integrations.
 - Checks out the latest branch head under serialized concurrency and pushes generated changes without rebasing stale binary artifacts.
@@ -83,3 +83,8 @@ Enable these lists individually, inspect Hiddify query logs, and verify sign-in,
 ## YouTube + Spotify + Reddit experimental rule set
 
 The YouTube/Spotify source is included in `rules/mobile-adblock.srs`. It includes selected third-party ad domains plus Spotify endpoints `ads-fa.spotify.com` and `adeventtracker.spotify.com`. It also includes `events.reddit.com` and `events.redditmedia.com`, which EasyPrivacy identifies as Reddit event/telemetry hosts. Those two Reddit entries are tracker/telemetry filtering only; they are not a verified way to remove promoted posts from the official Reddit app. We deliberately do not block broad Reddit content/API/CDN hosts, `googlevideo.com`, Spotify audio delivery, analytics, crash reporting, or other service-critical endpoints. This is a conservative DNS experiment, not a promise of ad-free playback or feeds; monitor app behavior and Hiddify logs after enabling it.
+
+
+### Curated Android/iOS ad endpoints
+
+A small reviewed subset from [Perflyst Android Tracking](https://github.com/Perflyst/PiHoleBlocklist/blob/master/android-tracking.txt) and [BlackJack8/iOSAdblockList](https://github.com/BlackJack8/iOSAdblockList) is included in the single mobile aggregate as `mobile-platform-curated`. It keeps selected advertising and ad-measurement endpoints (including selected Snapchat, Apple advertising SDK, ad-network and attribution hosts) and excludes known login/core API, crash-reporting and shared content-delivery hosts. The iOS list is older and very broad; only overlapping or clearly ad-related entries were considered, not imported wholesale. The retained rules are global DNS blocks, not Android/iOS app-scoped rules, and may affect attribution, analytics, rewarded ads or ad-supported app features. Validate sign-in, notifications, media, in-app purchases and game/reward flows after enabling. The source snapshot is intentionally curated rather than automatically mirroring either upstream list.
