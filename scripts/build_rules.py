@@ -32,6 +32,8 @@ STATIC_SOURCES = {
     "apple-native-tracking": [("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.apple.txt", "adblock")],
     # HaGeZi Samsung-native tracker list; DNS-wide Samsung device/service telemetry and ad endpoints.
     "samsung-native-tracking": [("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.samsung.txt", "adblock")],
+    # Curated, reviewed Android/iOS ad-measurement endpoints; global DNS host rules only.
+    "mobile-platform-curated": [("https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/add-ios-native-tracker/sources/mobile-platform-curated.txt", "hosts")],
     # Official AdGuard mobile spyware section; parser keeps only unscoped exact host rules.
     "adguard-mobile-spyware": [("https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/mobile.txt", "adguard-mobile-exact")],
     # AdGuard SpywareFilter mobile section lists plain X ad API domain rules without $app scope; SRS remains global.
@@ -399,6 +401,7 @@ def main():
     # without allowing an exception from one feed to weaken another feed.
     mobile_names = [
         "adguard-mobile-ads",
+        "mobile-platform-curated",
         "apple-native-tracking",
         "samsung-native-tracking",
         "adguard-mobile-spyware",
