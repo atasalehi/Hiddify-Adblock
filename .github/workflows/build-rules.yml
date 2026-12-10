@@ -65,7 +65,7 @@ jobs:
           assert len(ublock["source_sets"]) == 9
           assert "ublock-ubol-domains" in ublock["source_sets"]
           assert mobile["file"] == "mobile-adblock.srs"
-          assert mobile["source_set_count"] == len(mobile["source_sets"]) == 6
+          assert mobile["source_set_count"] == len(mobile["source_sets"]) == 7
           assert mobile["unique_block_domains_after_deduplication"] <= mobile["block_domain_occurrences_before_deduplication"]
           assert mobile["duplicate_domains_removed_within_identical_exception_scopes"] == (
               mobile["block_domain_occurrences_before_deduplication"]
@@ -101,7 +101,7 @@ jobs:
           for json in rules/*.json; do
             base="$(basename "$json" .json)"
             case "$base" in
-              manifest|mobile-adblock|ublock-complete|hiddify-adblock|adguard-mobile-ads|adguard-mobile-spyware|social-app-trackers|tiktok-tracker|x-ads-trackers|youtube-spotify-ads|ublock-*)
+              manifest|mobile-adblock|ublock-complete|hiddify-adblock|adguard-mobile-ads|adguard-mobile-spyware|apple-native-tracking|social-app-trackers|tiktok-tracker|x-ads-trackers|youtube-spotify-ads|ublock-*)
                 continue
                 ;;
             esac
