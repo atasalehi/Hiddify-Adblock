@@ -33,7 +33,11 @@ STATIC_SOURCES = {
     # HaGeZi Samsung-native tracker list; DNS-wide Samsung device/service telemetry and ad endpoints.
     "samsung-native-tracking": [("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.samsung.txt", "adblock")],
     # Curated, reviewed Android/iOS ad-measurement endpoints; global DNS host rules only.
-    "mobile-platform-curated": [("https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/add-ios-native-tracker/sources/mobile-platform-curated.txt", "hosts")],
+    "mobile-platform-curated": [("https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/main/sources/mobile-platform-curated.txt", "hosts")],
+    # Full Perflyst Android tracking list. Plain hostnames only; all valid domains are retained.
+    "perflyst-android-tracking": [("https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/android-tracking.txt", "domain-list")],
+    # Full BlackJack8 iOS regular-hosts list. DNS-wide domain blocks; may affect app telemetry and services.
+    "iosadblocklist-regular-hosts": [("https://raw.githubusercontent.com/BlackJack8/iOSAdblockList/master/Regular%20Hosts.txt", "domain-list")],
     # Official AdGuard mobile spyware section; parser keeps only unscoped exact host rules.
     "adguard-mobile-spyware": [("https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/mobile.txt", "adguard-mobile-exact")],
     # AdGuard SpywareFilter mobile section lists plain X ad API domain rules without $app scope; SRS remains global.
@@ -192,6 +196,30 @@ def parse_adguard_mobile_exact_rules(text, label):
     return blocked, set(), skipped
 
 
+
+def parse_domain_list(text, label):
+    """Parse plain domain lists and hosts-style lines into DNS-wide host blocks."""
+    blocked, skipped = set(), 0
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith(("#", "!")):
+            continue
+        # Accept plain domains or hosts records (IPv4/IPv6 address followed by hostnames).
+        fields = line.split()
+        candidates = fields[1:] if len(fields) > 1 and (fields[0] in ("0.0.0.0", "127.0.0.1", "::", "::1") or ":" in fields[0]) else fields[:1]
+        accepted = False
+        for candidate in candidates:
+            domain = candidate.strip().lower().rstrip(".")
+            if valid_domain(domain):
+                blocked.add(domain)
+                accepted = True
+        if not accepted:
+            skipped += 1
+    if not blocked:
+        raise RuntimeError(f"{label}: no valid DNS domains found in domain-list input")
+    return blocked, set(), skipped
+
+
 def compile_sources(sources, name):
     blocked, allowed, skipped = set(), set(), 0
     source_records = []
@@ -201,6 +229,8 @@ def compile_sources(sources, name):
             b, a, s = parse_ubol_dns_wide_rules(raw, name)
         elif fmt == "adguard-mobile-exact":
             b, a, s = parse_adguard_mobile_exact_rules(raw, name)
+        elif fmt == "domain-list":
+            b, a, s = parse_domain_list(raw, name)
         else:
             compiler_type = "hosts" if fmt == "hosts" else "adblock"
             b, a, s = compile_adblock(raw, name, input_type=compiler_type)
@@ -402,6 +432,8 @@ def main():
     mobile_names = [
         "adguard-mobile-ads",
         "mobile-platform-curated",
+        "perflyst-android-tracking",
+        "iosadblocklist-regular-hosts",
         "apple-native-tracking",
         "samsung-native-tracking",
         "adguard-mobile-spyware",
