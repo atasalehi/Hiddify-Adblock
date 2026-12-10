@@ -38,13 +38,13 @@
         {
           "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
           "format": "abp",
-          "parsed_block_domains": 201882,
+          "parsed_block_domains": 201969,
           "parsed_allow_rules": 11,
           "unsupported_or_non_domain_rules": 882
         }
       ],
-      "block_domains_before_exclusions": 201882,
-      "block_domains_after_exact_exclusion": 201857,
+      "block_domains_before_exclusions": 201969,
+      "block_domains_after_exact_exclusion": 201944,
       "embedded_allow_rules": 11,
       "official_metadata_exclusions": 25,
       "iana_tld_removed": 0,
@@ -412,13 +412,13 @@
         {
           "url": "https://ublockorigin.github.io/uAssets/filters/badware.min.txt",
           "format": "adblock",
-          "parsed_block_domains": 59,
+          "parsed_block_domains": 55,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 3
         }
       ],
-      "block_domains_before_exclusions": 59,
-      "block_domains_after_exact_exclusion": 59,
+      "block_domains_before_exclusions": 55,
+      "block_domains_after_exact_exclusion": 55,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -430,13 +430,13 @@
         {
           "url": "https://ublockorigin.github.io/uAssets/thirdparties/easylist.txt",
           "format": "adblock",
-          "parsed_block_domains": 48399,
+          "parsed_block_domains": 48631,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 67
         }
       ],
-      "block_domains_before_exclusions": 48399,
-      "block_domains_after_exact_exclusion": 48399,
+      "block_domains_before_exclusions": 48631,
+      "block_domains_after_exact_exclusion": 48631,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -448,13 +448,13 @@
         {
           "url": "https://ublockorigin.github.io/uAssets/thirdparties/easyprivacy.txt",
           "format": "adblock",
-          "parsed_block_domains": 43615,
+          "parsed_block_domains": 43619,
           "parsed_allow_rules": 4,
           "unsupported_or_non_domain_rules": 88
         }
       ],
-      "block_domains_before_exclusions": 43615,
-      "block_domains_after_exact_exclusion": 43615,
+      "block_domains_before_exclusions": 43619,
+      "block_domains_after_exact_exclusion": 43619,
       "embedded_allow_rules": 4,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -484,13 +484,13 @@
         {
           "url": "https://malware-filter.gitlab.io/malware-filter/urlhaus-filter-hosts.txt",
           "format": "hosts",
-          "parsed_block_domains": 2481,
+          "parsed_block_domains": 2491,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 0
         }
       ],
-      "block_domains_before_exclusions": 2481,
-      "block_domains_after_exact_exclusion": 2481,
+      "block_domains_before_exclusions": 2491,
+      "block_domains_after_exact_exclusion": 2491,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -520,13 +520,13 @@
         {
           "url": "https://big.oisd.nl/",
           "format": "adblock",
-          "parsed_block_domains": 214793,
+          "parsed_block_domains": 213020,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 0
         }
       ],
-      "block_domains_before_exclusions": 214793,
-      "block_domains_after_exact_exclusion": 214793,
+      "block_domains_before_exclusions": 213020,
+      "block_domains_after_exact_exclusion": 213020,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -556,13 +556,13 @@
         {
           "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.plus.txt",
           "format": "adblock",
-          "parsed_block_domains": 249028,
+          "parsed_block_domains": 249255,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 0
         }
       ],
-      "block_domains_before_exclusions": 249028,
-      "block_domains_after_exact_exclusion": 249028,
+      "block_domains_before_exclusions": 249255,
+      "block_domains_after_exact_exclusion": 249255,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -574,13 +574,13 @@
         {
           "url": "https://easylist.to/easylist/easylist.txt",
           "format": "adblock",
-          "parsed_block_domains": 48520,
+          "parsed_block_domains": 48639,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 67
         }
       ],
-      "block_domains_before_exclusions": 48520,
-      "block_domains_after_exact_exclusion": 48520,
+      "block_domains_before_exclusions": 48639,
+      "block_domains_after_exact_exclusion": 48639,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -617,7 +617,7 @@
         "ublock-ubol-domains",
         "ublock-urlhaus"
       ],
-      "block_domains_after_exact_exclusion": 98174,
+      "block_domains_after_exact_exclusion": 98416,
       "exception_groups": 2,
       "exceptions_preserved_per_source": true,
       "note": "Union of the nine uBlock DNS-compatible feeds; duplicate domains are removed within identical exception scopes. Distinct exception scopes remain separate to prevent one feed exclusion from overriding another feed block."
