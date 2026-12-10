@@ -32,6 +32,13 @@ STATIC_SOURCES = {
     "apple-native-tracking": [("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.apple.txt", "adblock")],
     # HaGeZi Samsung-native tracker list; DNS-wide Samsung device/service telemetry and ad endpoints.
     "samsung-native-tracking": [("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.samsung.txt", "adblock")],
+    # HaGeZi native tracker feeds for additional Android OEM ecosystems.
+    "xiaomi-native-tracking": [("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.xiaomi.txt", "adblock")],
+    "huawei-native-tracking": [("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.huawei.txt", "adblock")],
+    "oppo-realme-native-tracking": [("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.oppo-realme.txt", "adblock")],
+    "vivo-native-tracking": [("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.vivo.txt", "adblock")],
+    # App-audited Android ad SDK endpoints; domain-only host rules, excludes app APIs and shared content hosts.
+    "android-app-ad-sdk-hosts": [("https://raw.githubusercontent.com/franciscoronel/adblocklist/main/hosts", "hosts")],
     # Curated, reviewed Android/iOS ad-measurement endpoints; global DNS host rules only.
     "mobile-platform-curated": [("https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/main/sources/mobile-platform-curated.txt", "hosts")],
     # Full Perflyst Android tracking list. Plain hostnames only; all valid domains are retained.
@@ -436,6 +443,11 @@ def main():
         "iosadblocklist-regular-hosts",
         "apple-native-tracking",
         "samsung-native-tracking",
+        "xiaomi-native-tracking",
+        "huawei-native-tracking",
+        "oppo-realme-native-tracking",
+        "vivo-native-tracking",
+        "android-app-ad-sdk-hosts",
         "adguard-mobile-spyware",
         "social-app-trackers",
         "tiktok-tracker",
