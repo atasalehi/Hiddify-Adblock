@@ -148,6 +148,24 @@
       "unsupported_or_non_domain_rules": 0,
       "exceptions_embedded_in_same_rule_set": 0
     },
+    "mobile-platform-curated": {
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/add-ios-native-tracker/sources/mobile-platform-curated.txt",
+          "format": "hosts",
+          "parsed_block_domains": 20,
+          "parsed_allow_rules": 0,
+          "unsupported_or_non_domain_rules": 0
+        }
+      ],
+      "block_domains_before_exclusions": 20,
+      "block_domains_after_exact_exclusion": 20,
+      "embedded_allow_rules": 0,
+      "official_metadata_exclusions": 0,
+      "iana_tld_removed": 0,
+      "unsupported_or_non_domain_rules": 0,
+      "exceptions_embedded_in_same_rule_set": 0
+    },
     "adguard-mobile-spyware": {
       "sources": [
         {
@@ -587,6 +605,7 @@
     "file": "mobile-adblock.srs",
     "source_sets": [
       "adguard-mobile-ads",
+      "mobile-platform-curated",
       "apple-native-tracking",
       "samsung-native-tracking",
       "adguard-mobile-spyware",
@@ -595,10 +614,10 @@
       "x-ads-trackers",
       "youtube-spotify-ads"
     ],
-    "source_set_count": 8,
-    "block_domain_occurrences_before_deduplication": 7482,
-    "unique_block_domains_after_deduplication": 6878,
-    "duplicate_domains_removed_within_identical_exception_scopes": 604,
+    "source_set_count": 9,
+    "block_domain_occurrences_before_deduplication": 7502,
+    "unique_block_domains_after_deduplication": 6893,
+    "duplicate_domains_removed_within_identical_exception_scopes": 609,
     "exceptions_preserved_per_source": true,
     "note": "Overlapping domains are deduplicated only when their exception scopes are identical; distinct exception scopes remain separate."
   },
