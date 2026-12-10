@@ -148,6 +148,96 @@
       "unsupported_or_non_domain_rules": 0,
       "exceptions_embedded_in_same_rule_set": 0
     },
+    "xiaomi-native-tracking": {
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.xiaomi.txt",
+          "format": "adblock",
+          "parsed_block_domains": 412,
+          "parsed_allow_rules": 0,
+          "unsupported_or_non_domain_rules": 0
+        }
+      ],
+      "block_domains_before_exclusions": 412,
+      "block_domains_after_exact_exclusion": 412,
+      "embedded_allow_rules": 0,
+      "official_metadata_exclusions": 0,
+      "iana_tld_removed": 0,
+      "unsupported_or_non_domain_rules": 0,
+      "exceptions_embedded_in_same_rule_set": 0
+    },
+    "huawei-native-tracking": {
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.huawei.txt",
+          "format": "adblock",
+          "parsed_block_domains": 147,
+          "parsed_allow_rules": 0,
+          "unsupported_or_non_domain_rules": 0
+        }
+      ],
+      "block_domains_before_exclusions": 147,
+      "block_domains_after_exact_exclusion": 147,
+      "embedded_allow_rules": 0,
+      "official_metadata_exclusions": 0,
+      "iana_tld_removed": 0,
+      "unsupported_or_non_domain_rules": 0,
+      "exceptions_embedded_in_same_rule_set": 0
+    },
+    "oppo-realme-native-tracking": {
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.oppo-realme.txt",
+          "format": "adblock",
+          "parsed_block_domains": 514,
+          "parsed_allow_rules": 0,
+          "unsupported_or_non_domain_rules": 0
+        }
+      ],
+      "block_domains_before_exclusions": 514,
+      "block_domains_after_exact_exclusion": 514,
+      "embedded_allow_rules": 0,
+      "official_metadata_exclusions": 0,
+      "iana_tld_removed": 0,
+      "unsupported_or_non_domain_rules": 0,
+      "exceptions_embedded_in_same_rule_set": 0
+    },
+    "vivo-native-tracking": {
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.vivo.txt",
+          "format": "adblock",
+          "parsed_block_domains": 305,
+          "parsed_allow_rules": 0,
+          "unsupported_or_non_domain_rules": 0
+        }
+      ],
+      "block_domains_before_exclusions": 305,
+      "block_domains_after_exact_exclusion": 305,
+      "embedded_allow_rules": 0,
+      "official_metadata_exclusions": 0,
+      "iana_tld_removed": 0,
+      "unsupported_or_non_domain_rules": 0,
+      "exceptions_embedded_in_same_rule_set": 0
+    },
+    "android-app-ad-sdk-hosts": {
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/franciscoronel/adblocklist/main/hosts",
+          "format": "hosts",
+          "parsed_block_domains": 92,
+          "parsed_allow_rules": 0,
+          "unsupported_or_non_domain_rules": 0
+        }
+      ],
+      "block_domains_before_exclusions": 92,
+      "block_domains_after_exact_exclusion": 92,
+      "embedded_allow_rules": 0,
+      "official_metadata_exclusions": 0,
+      "iana_tld_removed": 0,
+      "unsupported_or_non_domain_rules": 0,
+      "exceptions_embedded_in_same_rule_set": 0
+    },
     "mobile-platform-curated": {
       "sources": [
         {
@@ -484,13 +574,13 @@
         {
           "url": "https://easylist.to/easylist/easylist.txt",
           "format": "adblock",
-          "parsed_block_domains": 48508,
+          "parsed_block_domains": 48510,
           "parsed_allow_rules": 0,
           "unsupported_or_non_domain_rules": 67
         }
       ],
-      "block_domains_before_exclusions": 48508,
-      "block_domains_after_exact_exclusion": 48508,
+      "block_domains_before_exclusions": 48510,
+      "block_domains_after_exact_exclusion": 48510,
       "embedded_allow_rules": 0,
       "official_metadata_exclusions": 0,
       "iana_tld_removed": 0,
@@ -646,16 +736,21 @@
       "iosadblocklist-regular-hosts",
       "apple-native-tracking",
       "samsung-native-tracking",
+      "xiaomi-native-tracking",
+      "huawei-native-tracking",
+      "oppo-realme-native-tracking",
+      "vivo-native-tracking",
+      "android-app-ad-sdk-hosts",
       "adguard-mobile-spyware",
       "social-app-trackers",
       "tiktok-tracker",
       "x-ads-trackers",
       "youtube-spotify-ads"
     ],
-    "source_set_count": 11,
-    "block_domain_occurrences_before_deduplication": 21919,
-    "unique_block_domains_after_deduplication": 20992,
-    "duplicate_domains_removed_within_identical_exception_scopes": 927,
+    "source_set_count": 16,
+    "block_domain_occurrences_before_deduplication": 23389,
+    "unique_block_domains_after_deduplication": 22377,
+    "duplicate_domains_removed_within_identical_exception_scopes": 1012,
     "exceptions_preserved_per_source": true,
     "note": "Overlapping domains are deduplicated only when their exception scopes are identical; distinct exception scopes remain separate."
   },
