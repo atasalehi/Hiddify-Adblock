@@ -1,0 +1,25 @@
+# Curated DNS-safe subset from Perflyst Android Tracking and BlackJack8 iOSAdblockList.
+# Reviewed 2026-12-10; deliberately excludes login, core API, crash-reporting and shared content hosts.
+# Perflyst source: https://github.com/Perflyst/PiHoleBlocklist/blob/master/android-tracking.txt
+# iOS source: https://github.com/BlackJack8/iOSAdblockList
+# These are global DNS blocks, not app-scoped rules. Some ad/measurement SDK features may be affected.
+ads.twitter.com
+app-measurement.com
+events.appsflyer.com
+stats.appsflyer.com
+t.appsflyer.com
+ws.tapjoyads.com
+ads.api.vungle.com
+adlog.flurry.com
+wd.adcolony.com
+events3.adcolony.com
+events3alt.adcolony.com
+ads.mopub.com
+app.adjust.com
+www.googleadservices.com
+googleads.g.doubleclick.net
+securepubads.g.doubleclick.net
+ad.doubleclick.net
+app-analytics.snapchat.com
+adserver.snapads.com
+iadsdk.apple.com
