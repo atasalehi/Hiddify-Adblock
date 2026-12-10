@@ -28,8 +28,10 @@ STATIC_SOURCES = {
     "youtube-spotify-ads": [("https://raw.githubusercontent.com/atasalehi/Hiddify-Adblock/main/sources/youtube-spotify-ads.txt", "adblock")],
     # HaGeZi native tracker list; this is tracking protection, not guaranteed ad removal.
     "tiktok-tracker": [("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.tiktok.txt", "adblock")],
-    # HaGeZi native Apple tracker list; DNS-wide telemetry/ad endpoints for iOS and Apple services.
+    # HaGeZi native Apple tracker list; DNS-wide telemetry/ad endpoints for Apple services.
     "apple-native-tracking": [("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.apple.txt", "adblock")],
+    # HaGeZi Samsung-native tracker list; DNS-wide Samsung device/service telemetry and ad endpoints.
+    "samsung-native-tracking": [("https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.samsung.txt", "adblock")],
     # Official AdGuard mobile spyware section; parser keeps only unscoped exact host rules.
     "adguard-mobile-spyware": [("https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/mobile.txt", "adguard-mobile-exact")],
     # AdGuard SpywareFilter mobile section lists plain X ad API domain rules without $app scope; SRS remains global.
@@ -398,6 +400,7 @@ def main():
     mobile_names = [
         "adguard-mobile-ads",
         "apple-native-tracking",
+        "samsung-native-tracking",
         "adguard-mobile-spyware",
         "social-app-trackers",
         "tiktok-tracker",
